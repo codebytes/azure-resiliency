@@ -62,3 +62,33 @@ td {
   padding: 5px;
   vertical-align: top;
 }
+h1 a {
+  color: inherit;
+}
+
+/* Consistent layout: titles start at the same position on every slide. */
+section {
+  align-content: start;
+}
+/* Title, bio, and closing slides, single-statement slides, and dividers stay centred. */
+section:has(.fa-mastodon),
+section:has(img[src$="arch.png"]),
+section.statement,
+section.divider {
+  align-content: safe center;
+}
+section.divider {
+  background: #164a75;
+  color: #ffffff;
+}
+section.divider h1 {
+  color: #ffffff;
+  font-size: 2em;
+}
+section.divider h2 {
+  color: #b8cee0;
+}
+section.divider footer,
+section.divider footer a {
+  color: #b8cee0;
+}

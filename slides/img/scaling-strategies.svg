@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="406" viewBox="-2 -2 1124 410" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Scaling strategies</title>
+<desc id="d">Scale up replaces an instance with a bigger one. Scale out adds more instances. Autoscale triggers include CPU and memory, request rate, schedule, queue depth, predictive and custom metrics. Keep headroom for failover.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="550" height="220" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="275" y="30" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Scale Up (Vertical): bigger instance</text>
+<rect x="50" y="90" width="150" height="80" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="125" y="114.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">2 vCPU</text>
+<text x="125" y="145.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">8 GB</text>
+<line x1="200" y1="130" x2="288" y2="130" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="290" y="62" width="210" height="136" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="395" y="111.8" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">16 vCPU</text>
+<text x="395" y="148.2" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">64 GB</text>
+<rect x="570" y="0" width="550" height="220" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="845" y="30" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Scale Out (Horizontal): more instances</text>
+<rect x="600" y="100" width="130" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="665" y="130" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Instance</text>
+<line x1="730" y1="130" x2="798" y2="130" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="800" y="62" width="130" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="865" y="92" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Instance</text>
+<rect x="800" y="138" width="130" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="865" y="168" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Instance</text>
+<rect x="945" y="62" width="130" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="1010" y="92" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Instance</text>
+<rect x="945" y="138" width="130" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="1010" y="168" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Instance</text>
+<text x="0" y="255" font-size="24" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Autoscale triggers</text>
+<rect x="0" y="278" width="176" height="50" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="88" y="303" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">CPU / memory</text>
+<rect x="188.8" y="278" width="176" height="50" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="276.8" y="303" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Request rate</text>
+<rect x="377.6" y="278" width="176" height="50" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="465.6" y="303" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Schedule</text>
+<rect x="566.4" y="278" width="176" height="50" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="654.4" y="303" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Queue depth</text>
+<rect x="755.2" y="278" width="176" height="50" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="843.2" y="303" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Predictive</text>
+<rect x="944" y="278" width="176" height="50" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="1032" y="303" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Custom metric</text>
+<rect x="0" y="350" width="1120" height="56" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="560" y="378" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Keep headroom for failover: scaling takes time, failures don’t wait</text>
+</svg>

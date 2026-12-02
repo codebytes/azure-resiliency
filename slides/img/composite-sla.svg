@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="410" viewBox="-2 -2 1124 414" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Composite SLA calculation</title>
+<desc id="d">Four serial dependencies at 99.99, 99.95, 99.99 and 99.99 percent multiply to 99.92 percent. Two parallel regions at 99.95 percent each combine to 99.999975 percent.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<text x="0" y="20" font-size="26" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Serial dependencies multiply</text>
+<rect x="0" y="45" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="95" y="74.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Front Door</text>
+<text x="95" y="105.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">99.99%</text>
+<line x1="190" y1="90" x2="228" y2="90" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="230" y="45" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="325" y="74.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App Service</text>
+<text x="325" y="105.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">99.95%</text>
+<line x1="420" y1="90" x2="458" y2="90" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="460" y="45" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="555" y="74.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Azure SQL DB</text>
+<text x="555" y="105.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">99.99%</text>
+<line x1="650" y1="90" x2="688" y2="90" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="690" y="45" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="785" y="74.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Key Vault</text>
+<text x="785" y="105.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">99.99%</text>
+<line x1="880" y1="90" x2="918" y2="90" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="920" y="45" width="200" height="90" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="1020" y="75.7" font-size="30" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">99.92%</text>
+<text x="1020" y="109.5" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">composite</text>
+<text x="440" y="165" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#333333">99.99% × 99.95% × 99.99% × 99.99% = 99.92%</text>
+<line x1="0" y1="200" x2="1120" y2="200" stroke="#b8cee0" stroke-width="2"/>
+<text x="0" y="238" font-size="26" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Parallel redundancy adds nines</text>
+<rect x="0" y="265" width="300" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="150" y="294.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Region 1 (East US)</text>
+<text x="150" y="325.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">App Service 99.95%</text>
+<rect x="340" y="265" width="300" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="490" y="294.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Region 2 (West US)</text>
+<text x="490" y="325.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">App Service 99.95%</text>
+<line x1="640" y1="310" x2="918" y2="310" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="920" y="265" width="200" height="90" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="1020" y="295.7" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">99.999975%</text>
+<text x="1020" y="328.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">composite</text>
+<text x="320" y="387" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#333333">1 − (1 − 0.9995) × (1 − 0.9995) = 99.999975%</text>
+</svg>

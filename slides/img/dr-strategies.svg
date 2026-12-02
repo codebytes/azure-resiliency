@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="428" viewBox="-2 -2 1124 432" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Disaster recovery strategies</title>
+<desc id="d">Four strategies from lower cost and higher RTO to higher cost and lower RTO: backup and restore, pilot light, warm standby, and multi-site active.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#164a75"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#164a75"/></marker></defs>
+<line x1="0" y1="16" x2="1118" y2="16" stroke="#164a75" stroke-width="4" marker-end="url(#m0)"/>
+<text x="0" y="48" font-size="22" text-anchor="start" dominant-baseline="central" fill="#164a75">Lower cost · higher RTO</text>
+<text x="1120" y="48" font-size="22" text-anchor="end" dominant-baseline="central" fill="#164a75">Higher cost · lower RTO</text>
+<rect x="0" y="72" width="268" height="280" rx="10" fill="#f1f6fc" stroke="#4a90cf" stroke-width="2"/>
+<path d="M0 126V82a10 10 0 0 1 10-10h248a10 10 0 0 1 10 10v44z" fill="#4a90cf"/>
+<text x="134" y="99" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Backup &amp; Restore</text>
+<text x="16" y="152" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Periodic backups</text>
+<text x="16" y="183" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Restore on failure</text>
+<text x="16" y="214" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Manual steps</text>
+<line x1="16" y1="238" x2="252" y2="238" stroke="#b8cee0" stroke-width="2"/>
+<text x="16" y="264" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RTO: hours–days</text>
+<text x="16" y="295" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RPO: hours</text>
+<text x="16" y="326" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Cost: $</text>
+<rect x="284" y="72" width="268" height="280" rx="10" fill="#f1f6fc" stroke="#1f78c4" stroke-width="2"/>
+<path d="M284 126V82a10 10 0 0 1 10-10h248a10 10 0 0 1 10 10v44z" fill="#1f78c4"/>
+<text x="418" y="99" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Pilot Light</text>
+<text x="300" y="152" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Minimal core services</text>
+<text x="300" y="183" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Replication active</text>
+<text x="300" y="214" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Scale up on failover</text>
+<line x1="300" y1="238" x2="536" y2="238" stroke="#b8cee0" stroke-width="2"/>
+<text x="300" y="264" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RTO: 30 min–hours</text>
+<text x="300" y="295" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RPO: minutes</text>
+<text x="300" y="326" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Cost: $$</text>
+<rect x="568" y="72" width="268" height="280" rx="10" fill="#f1f6fc" stroke="#125e9c" stroke-width="2"/>
+<path d="M568 126V82a10 10 0 0 1 10-10h248a10 10 0 0 1 10 10v44z" fill="#125e9c"/>
+<text x="702" y="99" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Warm Standby</text>
+<text x="584" y="152" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Scaled-down replica</text>
+<text x="584" y="183" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Always replicating</text>
+<text x="584" y="214" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Scale out on failover</text>
+<line x1="584" y1="238" x2="820" y2="238" stroke="#b8cee0" stroke-width="2"/>
+<text x="584" y="264" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RTO: minutes</text>
+<text x="584" y="295" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RPO: sec–min</text>
+<text x="584" y="326" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Cost: $$$</text>
+<rect x="852" y="72" width="268" height="280" rx="10" fill="#f1f6fc" stroke="#164a75" stroke-width="2"/>
+<path d="M852 126V82a10 10 0 0 1 10-10h248a10 10 0 0 1 10 10v44z" fill="#164a75"/>
+<text x="986" y="99" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Multi-Site Active</text>
+<text x="868" y="152" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Active in 2+ regions</text>
+<text x="868" y="183" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Real-time replication</text>
+<text x="868" y="214" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Automatic failover</text>
+<line x1="868" y1="238" x2="1104" y2="238" stroke="#b8cee0" stroke-width="2"/>
+<text x="868" y="264" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RTO: near-zero</text>
+<text x="868" y="295" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">RPO: near-zero</text>
+<text x="868" y="326" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Cost: $$$$</text>
+<rect x="0" y="372" width="1120" height="56" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="560" y="400" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Match the strategy to your RTO/RPO targets and budget; test failover with DR drills</text>
+</svg>

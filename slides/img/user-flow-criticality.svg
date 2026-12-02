@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="425" viewBox="-2 -2 1124 429" font-family="Helvetica, Arial, sans-serif">
+<title id="t">User flow criticality map</title>
+<desc id="d">Critical flows allow no degradation, with a 99.99 percent SLO and 5 minute RTO. Important flows degrade gracefully at 99.9 percent and 30 minutes. Non-critical flows can be temporarily offline at 99.5 percent and 4 hours.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#164a75"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#164a75"/></marker></defs>
+<rect x="0" y="0" width="350" height="335" rx="10" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<path d="M0 84V10a10 10 0 0 1 10-10h330a10 10 0 0 1 10 10v74z" fill="#a4262c"/>
+<text x="175" y="28" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Critical</text>
+<text x="175" y="60" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">No degradation allowed</text>
+<rect x="20" y="102" width="310" height="50" rx="6" fill="#ffffff" stroke="#a4262c" stroke-width="1.5"/>
+<text x="175" y="127" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Checkout &amp; Payment</text>
+<rect x="20" y="162" width="310" height="50" rx="6" fill="#ffffff" stroke="#a4262c" stroke-width="1.5"/>
+<text x="175" y="187" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">User Authentication</text>
+<rect x="20" y="222" width="310" height="50" rx="6" fill="#ffffff" stroke="#a4262c" stroke-width="1.5"/>
+<text x="175" y="247" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Order Processing</text>
+<text x="175" y="305" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">SLO 99.99% · RTO 5 min</text>
+<rect x="385" y="0" width="350" height="335" rx="10" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<path d="M385 84V10a10 10 0 0 1 10-10h330a10 10 0 0 1 10 10v74z" fill="#b45a00"/>
+<text x="560" y="28" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Important</text>
+<text x="560" y="60" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Graceful degradation</text>
+<rect x="405" y="102" width="310" height="50" rx="6" fill="#ffffff" stroke="#b45a00" stroke-width="1.5"/>
+<text x="560" y="127" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Product Search &amp; Browse</text>
+<rect x="405" y="162" width="310" height="50" rx="6" fill="#ffffff" stroke="#b45a00" stroke-width="1.5"/>
+<text x="560" y="187" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">User Profile Management</text>
+<rect x="405" y="222" width="310" height="50" rx="6" fill="#ffffff" stroke="#b45a00" stroke-width="1.5"/>
+<text x="560" y="247" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Notifications</text>
+<text x="560" y="305" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">SLO 99.9% · RTO 30 min</text>
+<rect x="770" y="0" width="350" height="335" rx="10" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<path d="M770 84V10a10 10 0 0 1 10-10h330a10 10 0 0 1 10 10v74z" fill="#107c10"/>
+<text x="945" y="28" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Non-Critical</text>
+<text x="945" y="60" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Can be temporarily offline</text>
+<rect x="790" y="102" width="310" height="50" rx="6" fill="#ffffff" stroke="#107c10" stroke-width="1.5"/>
+<text x="945" y="127" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Analytics Dashboard</text>
+<rect x="790" y="162" width="310" height="50" rx="6" fill="#ffffff" stroke="#107c10" stroke-width="1.5"/>
+<text x="945" y="187" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Report Generation</text>
+<rect x="790" y="222" width="310" height="50" rx="6" fill="#ffffff" stroke="#107c10" stroke-width="1.5"/>
+<text x="945" y="247" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Batch Operations</text>
+<text x="945" y="305" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">SLO 99.5% · RTO 4 hours</text>
+<line x1="0" y1="372" x2="1118" y2="372" stroke="#164a75" stroke-width="4" marker-end="url(#m0)"/>
+<text x="0" y="405" font-size="22" text-anchor="start" dominant-baseline="central" fill="#164a75">Higher reliability investment</text>
+<text x="1120" y="405" font-size="22" text-anchor="end" dominant-baseline="central" fill="#164a75">Lower reliability investment</text>
+</svg>
