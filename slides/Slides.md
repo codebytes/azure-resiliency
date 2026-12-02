@@ -372,7 +372,7 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
 
 ## Know what Azure provides and what you configure
 
-**In this layer**: Regions · availability zones · storage & database replication · scaling headroom
+**In this layer**: Regions · availability zones · data replication · backup & recovery · scaling headroom
 
 ---
 
@@ -480,30 +480,72 @@ Pairing does not fail over for you: design and test it
 
 ---
 
-# Data-Tier Resilience: Zones, Regions, Backups
+# Data-Tier Resilience: Zones and Regions
 
 | Service | Within a region | Across regions | You still decide |
 |---------|-----------------|----------------|------------------|
-| **Azure SQL Database** | Zone redundancy | Failover groups (asynchronous geo-replication) | Failover policy; tolerated data loss |
-| **Azure Cosmos DB** | Zone redundancy per region | Multiple read regions or multi-region writes | Consistency level; conflict resolution |
-| **Azure Managed Redis** | Zone redundancy | Active geo-replication | App behavior on a cold or missing cache |
-| **Azure Storage** | ZRS | GRS / GZRS | When to fail over; check last sync time |
-
-**Replication is not backup**: Keep restore points for deletion and corruption
+| **Azure SQL Database** | Zone redundancy | Failover groups (async) | Failover policy; data loss |
+| **Azure Database for PostgreSQL** | Zone-redundant HA | Read replica (async) | When to promote |
+| **Azure HorizonDB** | Zone-redundant storage; add a reader node | Geo-redundant backup | Node count; restore time |
+| **Azure Cosmos DB** | Zone redundancy | Multi-region reads or writes | Consistency; conflicts |
+| **Azure Managed Redis** | Zone redundancy | Active geo-replication | Cold-cache behavior |
+| **Azure Storage** | ZRS | GRS / GZRS | When to fail over |
 
 <!--
 Zone redundancy is synchronous and normally loses no data in a zone failure.
-Cross-region replication is asynchronous for all four services, so a regional
+Cross-region replication is asynchronous for these services, so a regional
 failover can lose recent writes; size that against the flow's RPO.
 SQL failover groups build on active geo-replication and give a listener endpoint
 that follows the primary. Secondaries of non-Hyperscale databases do not get
-zone redundancy by default; enable it after creating the group.
+zone redundancy by default; enable it after creating the group. Hyperscale
+secondaries inherit the primary's setting.
+PostgreSQL flexible server: zone-redundant HA keeps a synchronous standby in
+another zone (RPO 0). Cross-region read replicas are asynchronous, lag is
+typically minutes, and a promoted replica does not have HA until you enable it.
+Use virtual endpoints so connection strings survive promotion.
+HorizonDB (GA November 2026): PostgreSQL-compatible with shared zone-redundant
+storage, so committed data survives a zone loss even with one node. Compute is
+not redundant by default: add at least one reader node and choose ZoneRedundant.
+There are no cross-region reader nodes; regional DR is geo-redundant backup and
+restore, which can be up to an hour behind.
 Cosmos DB configures zone redundancy per region. Multi-region writes replicate
 asynchronously; unreplicated writes surface in the conflict feed.
 Sources:
 https://learn.microsoft.com/en-us/azure/reliability/reliability-sql-database
+https://learn.microsoft.com/en-us/azure/reliability/reliability-database-postgresql
+https://learn.microsoft.com/en-us/azure/reliability/reliability-horizondb
 https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db
 https://learn.microsoft.com/en-us/azure/reliability/reliability-managed-redis
+-->
+
+---
+
+# Replication Is Not Backup
+
+| Need | Service | Turn on |
+|------|---------|---------|
+| **Restore a PaaS database** | Built-in automated backups | Point-in-time restore; geo-redundant backup storage |
+| **Restore VMs, files, and databases on VMs** | [Azure Backup](https://learn.microsoft.com/en-us/azure/backup/backup-overview) | Soft delete, immutable vault, Cross Region Restore |
+| **Recover blobs after deletion or overwrite** | [Blob data protection](https://learn.microsoft.com/en-us/azure/storage/blobs/data-protection-overview) | Soft delete, versioning, point-in-time restore |
+| **Fail VMs over to another zone or region** | [Azure Site Recovery](https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview) | Recovery plans; regular test failovers |
+
+Replication copies deletions and corruption too. Test restores on a schedule and time them against your RTO.
+
+<!--
+Replication protects against losing a zone or region. It does not protect against
+a bad deployment, a dropped table, or ransomware, because the damage replicates.
+Azure Backup: soft delete keeps deleted backup data for 14 to 180 days and is on
+by default in public regions. Immutable vaults block deletion and retention
+reduction until expiry. Cross Region Restore needs a GRS vault and restores into
+the paired region; secondary-region RPO for VM backups can be up to 36 hours.
+Site Recovery replicates VMs zone to zone or region to region. A test failover
+does not affect production or ongoing replication, so there is no reason not to
+run one regularly. Recovery plans sequence multi-tier failover.
+Sources:
+https://learn.microsoft.com/en-us/azure/backup/backup-azure-recovery-services-vault-overview
+https://learn.microsoft.com/en-us/azure/backup/backup-create-recovery-services-vault
+https://learn.microsoft.com/en-us/azure/reliability/reliability-site-recovery
+https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure
 -->
 
 ---
@@ -988,7 +1030,7 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 - **Requirements**: Set SLOs and RTO/RPO per flow; agree trade-offs early
 - **Architecture**: Map dependencies, run FMA, contain failures in stamps, pick a DR strategy
-- **Infrastructure**: Use zones and regions deliberately; replicate data; size for a zone loss
+- **Infrastructure**: Use zones and regions deliberately; replicate and back up data; size for a zone loss
 - **Software**: One retry owner, idempotent writes, throttling along the whole path
 - **Operations**: Model health, watch burn rate, deploy safely, test load and failure together
 - **Scale**: Repeat it with landing zones, AVM, and APRL
