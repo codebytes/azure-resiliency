@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="460" viewBox="-2 -2 1124 464" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Async and event-driven patterns</title>
+<desc id="d">Queue-based load leveling buffers bursty producers. Publisher and subscriber decouples senders from receivers. Competing consumers share one queue. A saga compensates completed steps when a later step fails.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a4262c"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#a4262c"/></marker></defs>
+<rect x="0" y="0" width="550" height="220" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="275" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Queue-Based Load Leveling</text>
+<text x="275" y="196" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333" font-style="italic">Absorbs spikes, protects downstream services</text>
+<rect x="20" y="70" width="150" height="84" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="95" y="96.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Producers</text>
+<text x="95" y="127.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">bursty</text>
+<line x1="170" y1="112" x2="198" y2="112" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="200" y="70" width="150" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="275" y="96.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Queue</text>
+<text x="275" y="127.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">buffer</text>
+<line x1="350" y1="112" x2="378" y2="112" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="380" y="70" width="150" height="84" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="455" y="96.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Consumers</text>
+<text x="455" y="127.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">steady</text>
+<rect x="570" y="0" width="550" height="220" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="845" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Publisher / Subscriber</text>
+<text x="845" y="196" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333" font-style="italic">Decouples producers and consumers</text>
+<rect x="590" y="78" width="140" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="660" y="108" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Publisher</text>
+<line x1="730" y1="108" x2="768" y2="108" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="770" y="78" width="140" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="840" y="108" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Event bus</text>
+<rect x="970" y="50" width="130" height="36" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="1035" y="68" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Sub A</text>
+<line x1="910" y1="108" x2="968" y2="68" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="970" y="92" width="130" height="36" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="1035" y="110" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Sub B</text>
+<line x1="910" y1="108" x2="968" y2="110" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="970" y="134" width="130" height="36" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="1035" y="152" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Sub C</text>
+<line x1="910" y1="108" x2="968" y2="152" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="0" y="240" width="550" height="220" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="275" y="268" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Competing Consumers</text>
+<text x="275" y="436" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333" font-style="italic">One worker fails, the others continue</text>
+<rect x="60" y="318" width="140" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="130" y="348" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Queue</text>
+<rect x="340" y="290" width="150" height="36" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="415" y="308" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Worker 1</text>
+<line x1="200" y1="348" x2="338" y2="308" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="340" y="332" width="150" height="36" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="415" y="350" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Worker 2</text>
+<line x1="200" y1="348" x2="338" y2="350" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="340" y="374" width="150" height="36" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="415" y="392" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Worker N</text>
+<line x1="200" y1="348" x2="338" y2="392" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="570" y="240" width="550" height="220" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="845" y="268" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Saga / Compensating Transaction</text>
+<text x="845" y="436" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333" font-style="italic">Undo completed steps when a later one fails</text>
+<rect x="590" y="290" width="140" height="72" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="660" y="310.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Step 1</text>
+<text x="660" y="341.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Reserve</text>
+<line x1="730" y1="326" x2="773" y2="326" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="775" y="290" width="140" height="72" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="845" y="310.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Step 2</text>
+<text x="845" y="341.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Charge</text>
+<line x1="915" y1="326" x2="958" y2="326" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="960" y="290" width="140" height="72" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="1030" y="310.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Step 3</text>
+<text x="1030" y="341.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Ship fails</text>
+<line x1="1025" y1="380" x2="855" y2="380" stroke="#a4262c" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<text x="940" y="400" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#a4262c">refund</text>
+<line x1="835" y1="380" x2="665" y2="380" stroke="#a4262c" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<text x="750" y="400" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#a4262c">release</text>
+</svg>

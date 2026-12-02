@@ -1,4 +1,4 @@
-# Ensuring Azure Resiliency
+# Resilient by Design
 
 Slides and resources for Chris Ayers' talk on designing and operating
 resilient Azure workloads.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="250" viewBox="-2 -2 1124 254" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Incident response lifecycle</title>
+<desc id="d">Detect, triage, mitigate, communicate, and review, with a continuous improvement loop from review back to detection.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="200" height="130" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="100" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Detect</text>
+<text x="100" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Alerts, health</text>
+<text x="100" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">probes</text>
+<line x1="200" y1="65" x2="228" y2="65" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="230" y="0" width="200" height="130" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="330" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Triage</text>
+<text x="330" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Severity, impact,</text>
+<text x="330" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">owner</text>
+<line x1="430" y1="65" x2="458" y2="65" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="460" y="0" width="200" height="130" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="560" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Mitigate</text>
+<text x="560" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Runbook, failover,</text>
+<text x="560" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">rollback</text>
+<line x1="660" y1="65" x2="688" y2="65" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="690" y="0" width="200" height="130" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="790" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Communicate</text>
+<text x="790" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Status page,</text>
+<text x="790" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">stakeholders</text>
+<line x1="890" y1="65" x2="918" y2="65" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="920" y="0" width="200" height="130" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="1020" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Review</text>
+<text x="1020" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Blameless</text>
+<text x="1020" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">postmortem</text>
+<path d="M1020 130V200H100V134" fill="none" stroke="#333333" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m0)"/>
+<rect x="370" y="180" width="380" height="40" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="560" y="200" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Continuous improvement loop</text>
+</svg>

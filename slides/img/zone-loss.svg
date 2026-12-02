@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="440" viewBox="-2 -2 1124 444" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zone loss: 105 percent of capacity required</title>
+<desc id="d">Illustrative bar chart. Three zones each run at 70 percent of one zone capacity. After losing a zone with unchanged demand, each of the two survivors needs 105 percent, which exceeds capacity.</desc>
+<defs></defs>
+<line x1="120" y1="340" x2="1080" y2="340" stroke="#172b3a" stroke-width="2"/>
+<text x="105" y="340" font-size="22" text-anchor="end" dominant-baseline="central" fill="#333333">0</text>
+<line x1="120" y1="240" x2="1080" y2="240" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="105" y="240" font-size="22" text-anchor="end" dominant-baseline="central" fill="#333333">50</text>
+<line x1="120" y1="140" x2="1080" y2="140" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="105" y="140" font-size="22" text-anchor="end" dominant-baseline="central" fill="#333333">100</text>
+<line x1="120" y1="40" x2="1080" y2="40" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="105" y="40" font-size="22" text-anchor="end" dominant-baseline="central" fill="#333333">150</text>
+<text transform="translate(32 190) rotate(-90)" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">% of one zone’s capacity</text>
+<rect x="260" y="200" width="260" height="140" rx="4" fill="#0078d4" stroke="#0078d4" stroke-width="0"/>
+<text x="390" y="176" font-size="32" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">70%</text>
+<rect x="680" y="130" width="260" height="210" rx="4" fill="#a4262c" stroke="#a4262c" stroke-width="0"/>
+<text x="810" y="106" font-size="32" text-anchor="middle" dominant-baseline="central" fill="#a4262c" font-weight="700">105%</text>
+<line x1="120" y1="140" x2="1080" y2="140" stroke="#a4262c" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="130" y="120" font-size="22" text-anchor="start" dominant-baseline="central" fill="#a4262c" font-weight="700">100% = one zone’s capacity</text>
+<text x="390" y="372" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">3 zones, normal</text>
+<text x="810" y="372" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">2 zones, same load</text>
+<text x="560" y="418" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">Illustrative model: 70% × 3 / 2 = 105%, before retries</text>
+</svg>

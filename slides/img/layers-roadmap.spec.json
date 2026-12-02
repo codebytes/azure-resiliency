@@ -68,7 +68,7 @@
     },
     {
       "id": "architecture-details",
-      "label": "dependencies \u00b7 FMA \u00b7 SPOFs \u00b7 redundancy",
+      "label": "dependencies \u00b7 FMA \u00b7 stamps \u00b7 DR strategy",
       "x": 476,
       "y": 94,
       "width": 640,
@@ -179,7 +179,7 @@
     },
     {
       "id": "operations-details",
-      "label": "safe deploys \u00b7 monitoring \u00b7 DR \u00b7 chaos",
+      "label": "health models \u00b7 safe deploys \u00b7 chaos",
       "x": 476,
       "y": 316,
       "width": 640,

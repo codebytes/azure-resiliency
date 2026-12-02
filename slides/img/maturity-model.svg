@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="400" viewBox="-2 -2 1124 404" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Reliability maturity model</title>
+<desc id="d">Five rising steps: level 1 get resilient, level 2 self-preservation, level 3 recovery readiness, level 4 maintain stability, level 5 stay resilient. Each level builds on the one before.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#107c10"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#107c10"/></marker></defs>
+<text x="0" y="24" font-size="24" text-anchor="start" dominant-baseline="central" fill="#107c10" font-weight="700">Each level builds on the one before</text>
+<line x1="10" y1="222" x2="880" y2="22" stroke="#107c10" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m0)"/>
+<rect x="0" y="250" width="214" height="150" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="0" y="250" width="214" height="80" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="107" y="274" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#b8cee0">Level 1</text>
+<text x="107" y="304" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Get resilient</text>
+<text x="107" y="358" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Zone redundancy</text>
+<text x="107" y="386" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">built in</text>
+<rect x="226.5" y="200" width="214" height="200" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="226.5" y="200" width="214" height="80" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="333.5" y="224" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#b8cee0">Level 2</text>
+<text x="333.5" y="254" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Self-preservation</text>
+<text x="333.5" y="308" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Self-healing,</text>
+<text x="333.5" y="336" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">basic recovery</text>
+<rect x="453" y="150" width="214" height="250" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="453" y="150" width="214" height="80" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="174" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#b8cee0">Level 3</text>
+<text x="560" y="204" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Recovery readiness</text>
+<text x="560" y="258" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLOs, health</text>
+<text x="560" y="286" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">model, FMA, DR</text>
+<rect x="679.5" y="100" width="214" height="300" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="679.5" y="100" width="214" height="80" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="786.5" y="124" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#b8cee0">Level 4</text>
+<text x="786.5" y="154" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Maintain stability</text>
+<text x="786.5" y="208" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Change control,</text>
+<text x="786.5" y="236" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">incident mgmt</text>
+<rect x="906" y="50" width="214" height="350" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<rect x="906" y="50" width="214" height="80" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="1013" y="74" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#b8cee0">Level 5</text>
+<text x="1013" y="104" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Stay resilient</text>
+<text x="1013" y="158" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Adapt to new,</text>
+<text x="1013" y="186" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">unforeseen risks</text>
+</svg>

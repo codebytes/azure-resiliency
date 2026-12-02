@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="460" viewBox="-2 -2 1124 464" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Dependency mapping and SLA impact</title>
+<desc id="d">A workload with a 99.95 percent target SLO depends on Front Door, Entra ID, Azure SQL and Blob Storage at 99.99 percent, Redis Cache at 99.9 percent, and a third-party API at 99.5 percent, which is the weakest link.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a4262c"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#a4262c"/></marker></defs>
+<rect x="410" y="165" width="300" height="100" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="200.7" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Your Workload</text>
+<text x="560" y="231.9" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Target SLO 99.95%</text>
+<rect x="420" y="0" width="280" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="560" y="26.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Front Door / CDN</text>
+<text x="560" y="57.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLA 99.99%</text>
+<line x1="560" y1="84" x2="560" y2="163" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="0" y="173" width="280" height="84" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="140" y="199.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">3rd-Party API</text>
+<text x="140" y="230.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLA 99.5%</text>
+<line x1="410" y1="215" x2="282" y2="215" stroke="#a4262c" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<rect x="840" y="173" width="280" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="980" y="199.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Entra ID</text>
+<text x="980" y="230.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLA 99.99%</text>
+<line x1="710" y1="215" x2="838" y2="215" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="60" y="335" width="280" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="200" y="361.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Azure SQL</text>
+<text x="200" y="392.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLA 99.99%</text>
+<rect x="420" y="335" width="280" height="84" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="560" y="361.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Redis Cache</text>
+<text x="560" y="392.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLA 99.9%</text>
+<rect x="780" y="335" width="280" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="920" y="361.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Blob Storage</text>
+<text x="920" y="392.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">SLA 99.99%</text>
+<line x1="500" y1="265" x2="260" y2="333" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="560" y1="265" x2="560" y2="333" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="620" y1="265" x2="860" y2="333" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<text x="560" y="443" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">Blue ≥ 99.99%  ·  Amber 99.9%  ·  Red: external, the weakest link limits the composite SLA</text>
+</svg>

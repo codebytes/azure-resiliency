@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="400" viewBox="-2 -2 1124 404" font-family="Helvetica, Arial, sans-serif">
+<title id="t">RPO and RTO on a timeline</title>
+<desc id="d">Recovery point objective covers the data at risk between the last good backup and the disaster. Recovery time objective covers the downtime between the disaster and service restoration.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0078d4"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#107c10"/></marker><marker id="m2-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#107c10"/></marker></defs>
+<rect x="40" y="0" width="480" height="130" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="280" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Recovery Point Objective (RPO)</text>
+<text x="280" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Max acceptable data loss, in time</text>
+<text x="280" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">“How much data can we lose?”</text>
+<rect x="600" y="0" width="480" height="130" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="840" y="36.4" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Recovery Time Objective (RTO)</text>
+<text x="840" y="67.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Max acceptable downtime</text>
+<text x="840" y="96.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">“How long can we be down?”</text>
+<text x="40" y="172" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Last good backup</text>
+<text x="1080" y="172" font-size="22" text-anchor="end" dominant-baseline="central" fill="#172b3a">Service restored</text>
+<line x1="40" y1="205" x2="1100" y2="205" stroke="#333333" stroke-width="3" marker-end="url(#m0)"/>
+<circle cx="60" cy="205" r="8" fill="#0078d4"/><circle cx="1060" cy="205" r="8" fill="#107c10"/>
+<line x1="560" y1="140" x2="560" y2="285" stroke="#a4262c" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="560" cy="205" r="11" fill="#a4262c"/>
+<line x1="75" y1="240" x2="545" y2="240" stroke="#0078d4" stroke-width="2.5" marker-end="url(#m1)" marker-start="url(#m1-s)"/>
+<text x="310" y="270" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#0078d4" font-weight="700">Data at risk</text>
+<line x1="575" y1="240" x2="1045" y2="240" stroke="#107c10" stroke-width="2.5" marker-end="url(#m2)" marker-start="url(#m2-s)"/>
+<text x="810" y="270" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#107c10" font-weight="700">Downtime</text>
+<text x="560" y="305" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#a4262c" font-weight="700">Disaster</text>
+<text x="560" y="347" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">RPO 1 h → hourly backups  ·  RPO 0 → synchronous replication</text>
+<text x="560" y="380" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">RTO 5 min → automated failover  ·  RTO 4 h → manual restore</text>
+</svg>
