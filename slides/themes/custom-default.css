@@ -34,6 +34,10 @@ section.lead {
 section.small {
   font-size: 24px;
 }
+/* Keep slide titles the same size as on normal slides (1.6 x 29px). */
+section.small h1 {
+  font-size: 46.4px;
+}
 
 pre.mermaid {
   background: transparent;

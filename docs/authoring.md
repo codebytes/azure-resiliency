@@ -99,12 +99,14 @@ the adjacent `waf-overview.spec.json` with the same skill. It replaces the
 low-resolution `waf.png` with larger, high-contrast vector labels while preserving
 the original Pillar/People groups and relationships.
 
-Ten figures are hand-written plain SVGs in the same palette and type scale as
+Sixteen figures are hand-written plain SVGs in the same palette and type scale as
 the generated diagrams, drawn at the slide's 1120px content width with labels
 of at least 22px: `composite-sla.svg`, `rpo-rto.svg`,
 `user-flow-criticality.svg`, `dependency-map.svg`, `scaling-strategies.svg`,
 `zone-loss.svg`, `async-patterns.svg`, `safe-deployment.svg`,
-`dr-strategies.svg`, and `incident-lifecycle.svg`. They are not draw.io
+`dr-strategies.svg`, `incident-lifecycle.svg`, `deployment-stamps.svg`,
+`health-model.svg`, `reliability-tradeoffs.svg`, `validation-matrix.svg`,
+`maturity-model.svg`, and `scale-loop.svg`. They are not draw.io
 editable; edit the SVG text directly or regenerate them with `drawio-diagrams`.
 The `.drawio.png` files and `zone-loss-capacity.svg` they replaced are no longer
 referenced by the deck.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="300" viewBox="-2 -2 1124 304" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Deployment stamps contain an outage</title>
+<desc id="d">Global routing sends traffic to three independent stamps, each with its own app and data. An outage in stamp 2 does not affect tenants on stamps 1 and 3.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a4262c"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#a4262c"/></marker></defs>
+<rect x="410" y="0" width="300" height="70" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="20.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Global routing</text>
+<text x="560" y="50.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Front Door</text>
+<rect x="0" y="112" width="350" height="188" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="175" y="138" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Stamp 1 · East US</text>
+<rect x="18" y="164" width="150" height="64" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="93" y="196" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App</text>
+<rect x="182" y="164" width="150" height="64" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="257" y="196" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Data</text>
+<text x="175" y="264" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">Tenants A–C: unaffected</text>
+<line x1="480" y1="70" x2="115" y2="110" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="385" y="112" width="350" height="188" rx="10" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="560" y="138" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#a4262c" font-weight="700">Stamp 2 · East US</text>
+<rect x="403" y="164" width="150" height="64" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="478" y="196" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App</text>
+<rect x="567" y="164" width="150" height="64" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="642" y="196" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Data</text>
+<text x="560" y="264" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#a4262c" font-weight="700">Outage stays in this stamp</text>
+<line x1="560" y1="70" x2="560" y2="110" stroke="#a4262c" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<rect x="770" y="112" width="350" height="188" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="945" y="138" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Stamp 3 · West Europe</text>
+<rect x="788" y="164" width="150" height="64" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="863" y="196" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App</text>
+<rect x="952" y="164" width="150" height="64" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="1027" y="196" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Data</text>
+<text x="945" y="264" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#333333">Tenants G–J: unaffected</text>
+<line x1="640" y1="70" x2="1005" y2="110" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+</svg>

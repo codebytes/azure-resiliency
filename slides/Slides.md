@@ -52,14 +52,12 @@ _Microsoft_
 
 # Why Reliability Matters
 
-> A system is considered "reliable" if it can consistently serve users under normal or abnormal conditions.
-
-- Failures are **inevitable** in distributed systems
-- They cost _**revenue**_, _**reputation**_, and _**customer trust**_
-- Reliable systems deliver:
-  - **Consistent performance** despite failures
-  - **Graceful degradation** when components become unavailable
-  - **Rapid recovery** within acceptable time limits
+- Failures are inevitable in distributed systems
+- They cost revenue, reputation, and customer trust
+- A reliable system keeps serving users when things go wrong:
+  - Performance holds steady through a failure
+  - Features degrade instead of the whole system going down
+  - Recovery happens within a time the business accepted
 
 ---
 
@@ -67,8 +65,8 @@ _Microsoft_
 
 The WAF frames reliability as three distinct properties:
 
-- **Resilient**: Detect and **withstand** faults, degrade gracefully
-- **Recoverable**: **Restore** within agreed **RTO/RPO** when resilience is exceeded
+- **Resilient**: Detect and withstand faults, degrade gracefully
+- **Recoverable**: Restore within the agreed RTO/RPO when resilience is exceeded
 - **Available**: Users access the workload at the promised quality
 
 ---
@@ -76,13 +74,6 @@ The WAF frames reliability as three distinct properties:
 <!-- _class: statement -->
 
 # <!-- fit --> FAILURE IS ALWAYS AN OPTION
-
----
-
-<!-- _footer: "" -->
-<!-- _backgroundColor: black -->
-
-![bg fit](./img/reliability.jpg)
 
 ---
 
@@ -97,7 +88,7 @@ table {
 
 # Reliability Levels
 
-| Level       | Monthly Downtime  | Annual Downtime | Cost  |
+| Level       | Monthly downtime  | Annual downtime | Cost  |
 | ----------- | ----------------- | --------------- | ----- |
 | **99.9%**   | 43.8 minutes      | 8.75 hours      | $     |
 | **99.95%**  | 21.9 minutes      | 4.375 hours     | $$    |
@@ -105,7 +96,7 @@ table {
 | **99.995%** | 2.19 minutes      | 26.3 minutes    | $$$$  |
 | **99.999%** | 26 seconds        | 5.25 minutes    | $$$$$ |
 
->[https://uptime.is/five-nines](https://uptime.is/five-nines)
+Source: [uptime.is](https://uptime.is/five-nines)
 
 ---
 
@@ -118,25 +109,25 @@ table {
 
 # Azure Well-Architected Framework
 
-- Provides best practices and guidance for building high-quality Azure solutions
-- Ensures workloads are reliable, secure, efficient, and cost-effective
+- Microsoft's guidance for designing and reviewing Azure workloads
+- Five pillars: **Reliability**, Security, Cost Optimization, Operational Excellence, Performance Efficiency
 - [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
  
 ![bg right:45% fit 90% Pillar guidance covers trade-offs, recommendation guides, and checklists; people bring consulting and workload-facing roles](./img/waf-overview.drawio.svg)
 
 ---
 
-<!-- _footer: "" -->
+# Reliability Design Principles
 
-![bg fit](./img/well-architected-hub.png)
+| WAF principle | In practice |
+|---------------|-------------|
+| **Design for business requirements** | Set targets per flow; know platform SLAs and limits |
+| **Design for resilience** | Separate critical from degradable components; isolate faults; remove single points of failure |
+| **Design for recovery** | Tested recovery plans, trusted backups, automated self-healing |
+| **Design for operations** | Observe the workload, deploy safely, and test failure on purpose |
+| **Keep it simple** | Add only the components your targets need |
 
----
-
-# Well-Architected Framework Pillars
-
-| Reliability                        | Security                            | Cost Optimization                  | Operational Excellence                  | Performance Efficiency                  |
-|------------------------------------|-------------------------------------|------------------------------------|-----------------------------------------|-----------------------------------------|
-| Resiliency, availability, recovery | Protect data, detect threats, mitigate risks | Budgeting, reducing waste, efficiency | Observability, DevOps practices, safe deployments | Scalability, load testing, performance monitoring |
+[Reliability design principles](https://learn.microsoft.com/en-us/azure/well-architected/reliability/principles)
 
 ---
 
@@ -150,20 +141,15 @@ section { padding-block: 35px; }
 
 ![w:1100px center Six connected reliability layers, from requirements to scale and acceleration, with each layer's practices alongside it](./img/layers-roadmap.drawio.svg)
 
-> We build reliability layer by layer — from requirements to scaling it across the org
-
 ---
 
 <!-- _class: divider -->
 
 # Layer 1 of 6: Requirements
 
-## From Intent to Quantified Reliability
+## Decide how reliable each flow needs to be
 
-Establish resilience expectations before selecting technology:
-- Define critical user journeys & classify components (critical vs. degradable)
-- Quantify reliability targets (SLOs, error budgets, RTO/RPO)
-- Align trade-offs early (cost, performance, security, operations)
+**In this layer**: SLOs & error budgets · composite SLA · RTO/RPO · flow criticality · trade-offs
 
 ---
 
@@ -173,10 +159,10 @@ Establish resilience expectations before selecting technology:
 
 | | Definition | Example |
 |-----|-----------|--------|
-| **SLI** | Metric of user experience | API success rate per request |
-| **SLO** | Reliability target over window | 99.95% successful responses (30d) |
-| **Error Budget** | 1 − SLO (consumable failure) | 0.05% of eligible requests @ 99.95% |
-| **SLA** | Contract with penalties | 99.9% monthly w/ credits |
+| **SLI** | A measurement of what users experience | API success rate per request |
+| **SLO** | Target for an SLI over a window | 99.95% successful responses over 30 days |
+| **Error budget** | 1 − SLO: the failure you can spend | 0.05% of eligible requests |
+| **SLA** | Contract with penalties | 99.9% monthly, with service credits |
 
 <!--
 Keep the budget in the SLI's units. A request-based SLO does not imply a
@@ -193,37 +179,9 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/met
 
 ---
 
-# Understanding RPOs and RTOs
+# RPO and RTO
 
 ![w:1120px center RPO spans the data at risk before a disaster and RTO spans the downtime after it](./img/rpo-rto.svg)
-
----
-
-# Identify & Rate User and System Flows
-
-<div class="columns">
-<div>
-
-## Flow Identification
-
-- Map **critical user journeys** end-to-end
-- Identify all **system flows** (background jobs, sync, integrations)
-- Rate each flow on a **criticality scale** tied to business impact
-
-</div>
-<div>
-
-## Criticality Classification
-
-| Tier | Reliability Target |
-|------|--------------------|
-| **Critical** | 99.99%, RTO < 5 min |
-| **Important** | 99.9%, RTO < 30 min |
-| **Non-Critical** | 99.5%, RTO < 4 hours |
-
-> Set SLOs and RTO/RPO **per flow**, not per system
-</div>
-</div>
 
 ---
 
@@ -231,101 +189,7 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/met
 
 ![w:1120px center Critical, important, and non-critical flows with their SLO and RTO targets](./img/user-flow-criticality.svg)
 
----
-
-# Reliability Design Principles
-
-<!-- _class: small -->
-
-<div class="columns">
-<div>
-
-### Business
-
-- Quantify success targets for flows
-- Understand platform SLAs, limits, constraints
-
-
-### Key Principle
-
-> Design for **how you respond**, not just prevention
-
-</div>
-<div>
-
-### Recovery
-- Recovery plans with regular drills
-- Trusted backups & immutable copies
-- Automated detection & self-healing
-
-
-### Resilience
-
-- Classify **critical** vs. **degradable** components
-- Design for fault isolation & graceful degradation
-- Eliminate single points of failure
-
-</div>
-</div>
-
----
-
-# Operational Readiness
-
-<!-- _class: small -->
-
-<div class="columns">
-<div>
-
-- Shift left to anticipate failures early
-- Test failures in development
-- Ensure cross-team visibility
-- Use **health models** to track SLO attainment & workload health
-- Use observability for rapid remediation
-
-</div>
-<div>
-
-| Strategy | Implementation |
-|----------|----------------|
-| Observable Systems | Aggregate telemetry for holistic health views |
-| Failure Simulation | Validate recovery metrics with realistic tests |
-| Automation | Minimize human error and ensure consistency |
-| Continuous Learning | Improve from real production incidents |
-| Health Modeling | Map telemetry to SLO-based health state (Azure Monitor) |
-| Proactive Monitoring | Prioritize alerts for active failures |
-
-</div>
-</div>
-
----
-
-# Keep It Simple
-
-![bg right:38% fit](./img/scales.png)
-
-- Avoid overengineering architecture, code, and operations
-- Simplicity reduces inefficiencies and misconfigurations
-- Maintain a balanced approach to avoid single points of failure
-
----
-
-# Trade-Offs
-
-<div class="columns">
-<div>
-
-![w:960px center](img/tug-of-war.png)
-
-</div>
-<div>
-
-- Align trade-offs with business priorities
-- Use scenario planning to assess impacts
-- Continuously iterate and monitor performance
-
-</div>
-</div>
+Rate every user and system flow · set SLOs and RTO/RPO **per flow**, not per system
 
 ---
 
@@ -338,26 +202,7 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/met
 
 # Reliability Trade-Offs with Other Pillars
 
-| Pillar | More Reliability Means... | Less Reliability Means... |
-|--------|--------------------------|---------------------------|
-| **Cost** | Redundancy, monitoring, over-provisioning | Right-sized, single-region, simpler ops |
-| **Security** | Larger attack surface, may delay patches | Smaller attack surface, faster patching |
-| **Ops Excellence** | Complex architecture, extensive DR testing | Simpler systems, less overhead |
-| **Performance** | Replication latency, failover overhead | Lean deployments, speed-focused |
-
----
-
-# Reliability Maturity Model
-
-<style scoped>
-section { padding-block: 35px; }
-</style>
-
-Assess your **current posture** and follow a staged path — five levels, each building on the previous.
-
-![w:820px center](./img/maturity-model.drawio.svg)
-
-<p style="font-size:0.7em;text-align:right;margin:0;"><a href="https://learn.microsoft.com/en-us/azure/well-architected/reliability/maturity-model">Reliability maturity model</a></p>
+![w:1120px center For each of the other four pillars, what more reliability costs and what less reliability buys](./img/reliability-tradeoffs.svg)
 
 ---
 
@@ -365,38 +210,22 @@ Assess your **current posture** and follow a staged path — five levels, each b
 
 # Layer 2 of 6: Architecture
 
-## Structuring for Failure Containment
+## Design so that a failure stays small
 
-Focus on failure domains, redundancy strategy, and dependency design before implementation.
+**In this layer**: Dependency mapping · async messaging · FMA · deployment stamps · active-active · DR strategy
 
 ---
 
 # Dependency Management
 
-<div class="columns">
-<div>
-
-## Map Your Dependencies
-
 - Identify all **upstream** and **downstream** dependencies
 - Document each dependency's **SLA and failure modes**
-- Classify: **strong** (required) vs. **weak** (degradable)
+- Classify each one as **strong** or **weak**:
 
-</div>
-<div>
-
-## Mitigation Strategies
-
-| Strategy | When to Use |
-|----------|-------------|
-| **Caching** | Tolerate downtime for reads |
-| **Async messaging** | Decouple from unreliable services |
-| **Fallback values** | Defaults when dependency fails |
-| **Circuit breaker** | Prevent cascading failures |
-| **Timeout + retry** | Handle transient issues |
-
-</div>
-</div>
+| Class | Meaning | Design response |
+|-------|---------|-----------------|
+| **Strong** | The flow cannot work without it | Match its redundancy; count it in the composite SLA |
+| **Weak** | The flow degrades but continues | Cache, queue, or fall back; never block on it |
 
 ---
 
@@ -406,33 +235,36 @@ Focus on failure domains, redundancy strategy, and dependency design before impl
 
 ---
 
-# Failure Mode Analysis (FMA)
+# Decouple Dependencies with Async Messaging
 
-<!-- _footer: "" -->
-<!-- _class: small -->
+![w:1120px center Queue-based load leveling, publisher and subscriber, competing consumers, and saga patterns](./img/async-patterns.svg)
+
+---
+
+# Failure Mode Analysis (FMA)
 
 <div class="columns">
 <div>
 
-## Proactive Identification
+## Find the failure modes
 
-- Distinguish **failures** (unexpected, need intervention) from **errors** (expected in normal ops)
-- Analyze **read** vs. **write** failures separately — impact & mitigation differ
-- Prioritize by user impact & blast radius; use checklists, postmortems, dependency maps
+- Walk each critical flow and ask what breaks if each component fails
+- Separate **failures** (need intervention) from **errors** (expected)
+- Treat **read** and **write** failures separately
+- Rank by user impact and blast radius
 
 </div>
 <div>
 
-## Effective Mitigation
+## Decide the response
 
-- Architect graceful degradation & fallbacks
-- Instrument for fast anomaly detection
-- Automate failover & data replication where feasible
+- Degrade or fall back instead of failing the whole flow
+- Add the signal that detects it
+- Automate failover and replication where you can
+- [Failure mode examples](https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis#example)
 
 </div>
 </div>
-
-> [Failure Examples](https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis#example)
 
 ---
 
@@ -451,19 +283,19 @@ section { padding-block: 35px; }
 <div class="columns">
 <div>
 
-## Understanding SPOFs
+## Where they hide
 
-- Single component whose failure halts critical flow
-- Occur in infra, data, code paths, people/process
-- Early detection reduces mean time to mitigation
+- One component whose failure stops a critical flow
+- Infrastructure, data, code paths, and people or process
+- The dependency map and FMA are where you find them
 
 </div>
 <div>
 
-## Eliminating SPOFs
+## How to remove them
 
-- Redundancy & diversity (multi-zone / multi-instance)
-- Load balancing & partitioning
+- Redundancy across zones and instances
+- Load balancing and partitioning
 - Automated failover runbooks
 - **Delete protection** via Azure resource locks on redundant components
 
@@ -472,18 +304,55 @@ section { padding-block: 35px; }
 
 ---
 
+# Limit the Blast Radius with Failure Domains
+
+![w:1120px center Global routing sends traffic to three independent stamps; an outage in one stamp leaves tenants on the others unaffected](./img/deployment-stamps.svg)
+
+<div class="columns3">
+<div>
+
+**[Deployment Stamps](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)**: Independent copies of the full stack, each serving a subset of tenants
+
+</div>
+<div>
+
+**[Geode](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)**: Every region can serve any request over geo-replicated data
+
+</div>
+<div>
+
+**[Bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)**: Separate pools so one consumer cannot exhaust shared resources
+
+</div>
+</div>
+
+<!--
+Stamps (also called scale units or cells) run and deploy independently, so an
+outage or a bad release stays inside one stamp. They also give you deployment
+rings for safe rollout. Deploy at least two, define them as code, and plan for
+cross-stamp reporting and routing: both add cost and complexity.
+Stamps assign each tenant to one deployment. Geodes let any deployment serve any
+user, which needs geo-replicated data and tolerance for replication lag and
+concurrent writes. The two can be combined.
+Sources:
+https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
+https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
+-->
+
+---
+
 # Active-Active vs. Active-Passive
 
 <div class="columns">
 <div>
 
-**Active-Active**: Multiple instances process requests simultaneously.
+**Active-Active**: Multiple instances process requests simultaneously
 ![width:500px center](img/active-active.png)
 
 </div>
 <div>
 
-**Active-Passive**: Primary instance processes traffic; secondary is on standby.
+**Active-Passive**: Primary instance processes traffic; secondary is on standby
 ![width:500px center](img/active-passive.png)
 
 </div>
@@ -491,19 +360,23 @@ section { padding-block: 35px; }
 
 ---
 
+# Disaster Recovery Strategies
+
+![w:1120px center Backup and restore, pilot light, warm standby, and multi-site active, from lower cost to lower RTO](./img/dr-strategies.svg)
+
+---
+
 <!-- _class: divider -->
 
 # Layer 3 of 6: Infrastructure / Platform
 
-## Foundation for Consistent Resilience
+## Know what Azure provides and what you configure
 
-Know what Azure provides and what you configure: regions, availability zones, replication, and capacity.
+**In this layer**: Regions · availability zones · storage & database replication · scaling headroom
 
 ---
 
-# Azure-Customer Shared Responsibility Model
-
-<!-- _class: small -->
+# Shared Responsibility for Reliability
 
 <div class="columns">
 <div>
@@ -511,20 +384,20 @@ Know what Azure provides and what you configure: regions, availability zones, re
 ![width:500px](./img/shared-responsibility.svg)
 
 
-> Azure provides service SLAs; you own workload reliability
+Azure provides service SLAs; you own workload reliability
 
 </div>
 <div>
 
-## Your Reliability Responsibilities
+## What you own
 
-| Layer | Customer Owns |
+| Layer | You own |
 |-------|---------------|
-| **Data** | Backup strategy, replication, encryption |
-| **Application** | Retry logic, circuit breakers, health probes |
-| **Identity** | MFA, conditional access, break-glass accounts |
-| **Network** | Redundant paths, ExpressRoute resilience |
-| **Infra Config** | Zone/region selection, scaling rules |
+| **Data** | Backups, replication, encryption |
+| **Application** | Retries, circuit breakers, probes |
+| **Identity** | MFA, break-glass accounts |
+| **Network** | Redundant paths, ExpressRoute |
+| **Config** | Zones, regions, scaling rules |
 
 </div>
 </div>
@@ -533,40 +406,32 @@ Know what Azure provides and what you configure: regions, availability zones, re
 
 # Azure Regions and Regional Strategy
 
-<!-- _class: small -->
-
 <div class="columns">
 <div>
 
-## Region Selection Criteria
+## Choosing a region
 
 - **Latency**: Proximity to users
 - **Compliance**: Data residency, sovereignty
-- **Service Availability**: Not all services in all regions
+- **Service availability**: Not all services in all regions
 - **Cost**: Pricing varies by region
 
 </div>
 <div>
 
-## Multi-Region Considerations
+## Going multi-region
 
-| Factor | Impact on Design |
+| Factor | Impact on design |
 |--------|------------------|
-| Region Pairs | Sequential updates, prioritized recovery |
-| Non-paired | Flexible, but plan your own DR |
-| Sovereign Clouds | Isolated (Gov, China) |
-| Distance | Affects replication lag & latency |
+| **Region pairs** | Sequential updates, prioritized recovery |
+| **Non-paired** | Flexible, but plan your own DR |
+| **Sovereign clouds** | Isolated (Gov, China) |
+| **Distance** | Affects replication lag and latency |
 
-> Pairing ≠ automatic failover — you must design for it
+Pairing does not fail over for you: design and test it
 
 </div>
 </div>
-
----
-
-# Azure Region Pairs
-
-![w:1000px center](./img/region-pairs.drawio.svg)
 
 ---
 
@@ -576,7 +441,7 @@ Know what Azure provides and what you configure: regions, availability zones, re
 - Independent power, cooling, and networking
 - Low-latency connections; measure for your workload
 - Maintenance and failover behavior vary by service
-- [View Region Support](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-region-support)
+- [Regions with availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-region-support)
 
 ![bg right:45% fit](img/az-diagram.png)
 
@@ -584,23 +449,22 @@ Know what Azure provides and what you configure: regions, availability zones, re
 
 # Types of Availability Zone Support
 
-| Type | Deployment | Failover | Who Manages |
+| Type | Deployment | Failover | Who manages |
 |------|-----------|----------|-------------|
 | **Zonal** | Pinned to one zone | You handle failover | Customer |
 | **Zone-Redundant** | Spread across zones | Automatic | Microsoft |
 | **Zone-Resilient** | Zonal or zone-redundant | Survives zone outage | Varies |
 | **Non-Zonal (Regional)** | No zone affinity | Service-dependent | Service-dependent |
 
-- [View Services Support](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-service-support)
+- [Zone support by service](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-service-support)
 
 ---
 
 # Zonal Resources
 
 - Pinned to a specific availability zone
-- Combine multiple zonal deployments for high reliability
 - **You** manage replication, load balancing, and failover
-- Deploy across zones for zone-level protection
+- Deploy to several zones for zone-level protection
 
 ![bg right fit](./img/zonal-3.png)
 
@@ -616,25 +480,30 @@ Know what Azure provides and what you configure: regions, availability zones, re
 
 ---
 
-# Data Replication: Storage Options
+# Data-Tier Resilience: Zones, Regions, Backups
 
-<!-- _footer: "" -->
-<!-- _class: small -->
+| Service | Within a region | Across regions | You still decide |
+|---------|-----------------|----------------|------------------|
+| **Azure SQL Database** | Zone redundancy | Failover groups (asynchronous geo-replication) | Failover policy; tolerated data loss |
+| **Azure Cosmos DB** | Zone redundancy per region | Multiple read regions or multi-region writes | Consistency level; conflict resolution |
+| **Azure Managed Redis** | Zone redundancy | Active geo-replication | App behavior on a cold or missing cache |
+| **Azure Storage** | ZRS | GRS / GZRS | When to fail over; check last sync time |
 
-![bg left:60% fit](./img/storage-options.png)
-
-- **Replication**: LRS/ZRS synchronous; GRS/GZRS geo-replication asynchronous. Verify lag and recoverable state.
-- **Recovery**: Hot/Cool/Archive tiering changes restore time; immutable storage protects against ransomware.
+**Replication is not backup**: Keep restore points for deletion and corruption
 
 <!--
-Generic geo-replication is not an unconditional 15-minute RPO guarantee.
-Geo priority replication has a separate, eligibility-dependent SLA for block
-blobs: Last Sync Time lag of at most 15 minutes for 99.0% of a billing month.
-Synchronous replicas do not protect against every failure or accidental
-deletion. Test restoration and data completeness as well as failover.
+Zone redundancy is synchronous and normally loses no data in a zone failure.
+Cross-region replication is asynchronous for all four services, so a regional
+failover can lose recent writes; size that against the flow's RPO.
+SQL failover groups build on active geo-replication and give a listener endpoint
+that follows the primary. Secondaries of non-Hyperscale databases do not get
+zone redundancy by default; enable it after creating the group.
+Cosmos DB configures zone redundancy per region. Multi-region writes replicate
+asynchronously; unreplicated writes surface in the conflict feed.
 Sources:
-https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
-https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy-priority-replication
+https://learn.microsoft.com/en-us/azure/reliability/reliability-sql-database
+https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db
+https://learn.microsoft.com/en-us/azure/reliability/reliability-managed-redis
 -->
 
 ---
@@ -663,45 +532,13 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/sca
 
 ---
 
-# Azure Reliability Services
-
-<div class="columns">
-<div>
-
-## Traffic & Load Balancing
-
-| Service | Purpose |
-|---------|---------|
-| **Azure Front Door** | Global HTTP LB, failover, WAF |
-| **Traffic Manager** | DNS-based global routing |
-| **Load Balancer** | Regional L4 LB |
-| **Application Gateway** | Regional L7 LB, WAF |
-
-</div>
-<div>
-
-## Recovery & Health
-
-| Service | Purpose |
-|---------|---------|
-| **Azure Site Recovery** | DR replication & failover |
-| **Azure Backup** | Managed backup (VMs, SQL, files) |
-| **Service Health** | Platform outage alerts |
-| **Resource Health** | Individual resource status |
-| **Azure Advisor** | Proactive recommendations |
-
-</div>
-</div>
-
----
-
 <!-- _class: divider -->
 
 # Layer 4 of 6: Software / Workload
 
-## Runtime Resilience Behaviors
+## Write code that expects its dependencies to fail
 
-Embed failure-aware logic: timeouts, retries, backoff, bulkheads, circuit breakers, throttling, idempotency.
+**In this layer**: Timeout · retry · throttling · idempotency · circuit breaker · health endpoints
 
 ---
 
@@ -710,20 +547,20 @@ Embed failure-aware logic: timeouts, retries, backoff, bulkheads, circuit breake
 <!-- _footer: "" -->
 
 <style scoped>
-table { font-size: 0.7em; }
+
 td, th { padding: 3px 6px; }
 </style>
-| Pattern | Problem Solved | Key Considerations |
+| Pattern | Problem it solves | Watch for |
 |---------|----------------|--------------------|
-| Timeout | Prevent hanging on slow dependency | Use measured latency and the end-to-end deadline |
-| Retry + Backoff + Jitter | Transient faults (throttling, blips) | Cap attempts; honor server delays and idempotency |
-| Circuit Breaker | Failing dependency cascading | Trip on error rate/latency; half-open probes |
-| Bulkhead Isolation | One noisy component exhausting shared resources | Partition pools, queues, and compute |
-| Dead Letter Queue | Bad messages blocking progress | Monitor & replay with alerting |
-| Throttling / Rate Limiting | Protect service from overload & noisy neighbors | Bound load; give retry guidance when safe |
-| Graceful Degradation | Maintain partial service | Feature flags, fallback data |
+| **Timeout** | Calls hang on a slow dependency | Fit the end-to-end deadline |
+| **Retry + backoff + jitter** | Transient faults | Cap attempts; honor server delays |
+| **Circuit breaker** | A failing dependency cascades | Trip on errors or latency; probe to reopen |
+| **Bulkhead** | One consumer exhausts shared resources | Separate pools, queues, compute |
+| **Dead-letter queue** | Bad messages block the queue | Monitor, alert, and replay |
+| **Throttling** | Overload and noisy neighbors | Bound load; return retry guidance |
+| **Graceful degradation** | One failed feature breaks the rest | Feature flags, fallback data |
 
-> [Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
+[Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
 
 <!--
 Do not default to a timeout below expected p95 latency: that can manufacture
@@ -812,7 +649,36 @@ https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-tr
 
 ---
 
-# Circuit Breaker — State Machine
+# Make Retries Safe with Idempotency
+
+| Technique | How it works |
+|-----------|--------------|
+| **Idempotency key** | Client sends a stable operation ID; the service returns the earlier result on a repeat |
+| **Idempotent writes** | Set or upsert a value instead of incrementing or appending |
+| **Conditional writes** | An ETag with `If-Match` rejects an update based on stale state |
+| **Idempotent consumer** | Record the message ID in the same transaction as the business change |
+| **Duplicate detection** | Service Bus drops resends with the same `MessageId` inside a time window |
+
+**At-least-once delivery + idempotent consumer = effectively-once processing.**
+
+<!--
+Retries and at-least-once delivery both create duplicates: a producer resends
+after a lost acknowledgment, or a consumer finishes the work and crashes before
+completing the message. Exactly-once delivery is impractical across a
+distributed system, so make repeated processing harmless instead.
+Use a key that identifies the logical operation and survives redelivery, such
+as MessageId or a business ID. Do not use CorrelationId, which groups related
+messages. Propagate the key to downstream calls.
+Service Bus duplicate detection covers send-side retries inside its window on
+Standard and Premium; it does not replace idempotent consumer logic.
+Sources:
+https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer
+https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-message-loss-and-duplicates
+-->
+
+---
+
+# Circuit Breaker State Machine
 
 ![w:920px center](./img/circuit-breaker.drawio.svg)
 
@@ -840,20 +706,38 @@ Practices: TP-5, TP-7, TP-8, and TP-12.
 
 ---
 
-# Async & Event-Driven Patterns
+# Health Endpoints: Liveness Is Not Readiness
 
-![w:1120px center Queue-based load leveling, publisher and subscriber, competing consumers, and saga patterns](./img/async-patterns.svg)
+| Probe | Question | Checks | On failure |
+|-------|----------|--------|------------|
+| **Liveness** | Is the process responding? | Shallow: no dependency calls | Restart the instance |
+| **Readiness** | Can it serve requests? | Deep: required dependencies, each with a timeout | Remove from load balancing |
+| **Startup** | Has it finished initializing? | Initialization complete | Hold the other probes |
+
+- A deep probe on a shared dependency can pull **every** instance at once: leave optional dependencies out
+- Used by App Service Health check, Container Apps and AKS probes, Front Door, and Traffic Manager
+
+<!--
+Restarting a process does not repair a failed shared dependency, so liveness
+must not call downstream services. Readiness returns 503 when a required check
+fails; bound each dependency check with a timeout.
+If every instance reports unhealthy, App Service does not remove them all, so a
+shared-dependency outage needs application-level degradation, not instance
+removal. Report degraded rather than unhealthy for non-critical dependencies.
+Protect health endpoints: they can leak detail and attract denial-of-service.
+Feed probe results into the health model rather than alerting on single probe
+failures.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring
+-->
 
 ---
 
-# Azure SDK Resilience Best Practices
-
-<!-- _class: small -->
+# Azure SDKs: What Is Built In, What You Add
 
 <div class="columns">
 <div>
 
-## Built-in SDK Features
+## Built in
 - **Retry**: Service-specific policies; inspect defaults
 - **Timeouts**: Check each timeout's scope
 - **Throttling**: Service-specific errors and delay hints
@@ -862,9 +746,9 @@ Practices: TP-5, TP-7, TP-8, and TP-12.
 </div>
 <div>
 
-## Your Responsibilities
-- **Circuit Breaking**: Polly / resilience libs
-- **Connection Reuse**: Reuse clients (thread-safe)
+## Yours to add
+- **Circuit breaking**: Polly or another resilience library
+- **Connection reuse**: Clients are thread-safe; share them
 - **Backpressure**: Bounded channels, fail fast
 - **Observability**: Correlate traces, log retries
 
@@ -892,60 +776,53 @@ https://learn.microsoft.com/en-us/azure/cosmos-db/troubleshoot-request-rate-too-
 
 # Layer 5 of 6: Operations & Observability
 
-## Detect, Respond, Learn
+## Detect problems fast, respond, and learn from them
 
-Emphasize fast detection, validated recovery paths, and continuous improvement through data & drills.
-
----
-
-# OpenTelemetry
-
-- Open standard for generating, collecting, and exporting telemetry data (traces, metrics, logs)
-- Supported by major cloud providers, including Azure Monitor, AWS CloudWatch, and Google Cloud Operations
-- Enables vendor-neutral instrumentation and observability across distributed systems
+**In this layer**: Health modeling · burn-rate alerts · safe deployment · load & chaos testing · incident response
 
 ---
 
-# [Azure Service Groups](https://learn.microsoft.com/en-us/azure/governance/service-groups/overview)
+# Model Health Around User Flows
 
-<!-- _class: small -->
+![w:1120px center Signals feed a health model of flows and components that reports healthy, degraded, or unhealthy and drives the response](./img/health-model.svg)
 
-<div class="columns">
-<div>
+- Start from critical flows, then map the components and dependencies behind them
+- Define **Healthy**, **Degraded**, and **Unhealthy** from SLO-based signals
+- Instrument with **OpenTelemetry**: traces, metrics, and logs into Azure Monitor
+- Alert when a flow changes state, not on every component metric
+- [Health modeling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/health-modeling) · [Azure Monitor health models](https://learn.microsoft.com/en-us/azure/azure-monitor/health-models/overview)
 
-## Health Metrics Aggregation
-
-- **Cross-environment health**: Aggregate health metrics from multiple apps and environments
-- **Resource type inventory**: Unified views across subscriptions
-- **Unified monitoring**: Single Service Group provides health visibility across management groups
-
-</div>
-<div>
-
-## Least-Privilege Access
-
-- **Selective permissions**: Service Groups don't inherit member permissions
-- **Role-based viewing**: Assign different users access to same Service Group with varying resource visibility
-- **Monitoring metrics**: Apply minimal privileges for metrics access without resource management rights
-
-</div>
-</div>
+<!--
+A health model separates monitoring data from alert rules: many signals roll up
+into one state per entity, so responders see that the payment flow is degraded
+rather than a queue-depth threshold. Signals are evidence, not outcomes; healthy
+infrastructure metrics do not prove a customer journey works, and missing
+telemetry is a monitoring gap, not a healthy state.
+Model only dependencies that affect the parent outcome. An optional reporting
+component should not make the ordering flow unhealthy.
+Azure Monitor health models add an Unknown state and count only Unhealthy time
+as downtime against a health objective. Deploy the model in a different region
+and subscription from the workload it watches.
+Sources:
+https://learn.microsoft.com/en-us/azure/well-architected/design-guides/health-modeling
+https://learn.microsoft.com/en-us/azure/azure-monitor/health-models/concepts
+-->
 
 ---
 
 # Metrics & Error Budgets
 
-| Concept | Formula / Definition | Example |
+| Concept | Definition | Example |
 |---------|----------------------|---------|
-| Availability SLI | (Successful Requests) / (Total Requests) | 99,950 / 100,000 = 99.95% |
-| Latency SLI | % of requests under threshold | 95% < 250 ms (p95), 99% < 400 ms |
-| Error Budget | 1 − SLO | SLO 99.95% → 0.05% budget |
-| Burn Rate | Bad-request fraction / (1 − SLO) | 0.1% / 0.05% = 2× burn |
-| MTTR | Avg restore time for incidents | Track trend downwards |
+| **Availability SLI** | Successful requests / total requests | 99,950 / 100,000 = 99.95% |
+| **Latency SLI** | % of requests under threshold | 95% < 250 ms (p95), 99% < 400 ms |
+| **Error budget** | 1 − SLO | SLO 99.95% → 0.05% budget |
+| **Burn rate** | Bad-request fraction / (1 − SLO) | 0.1% / 0.05% = 2× burn |
+| **MTTR** | Average time to restore | Should trend down |
 
-- Burn Rate **> 4×** for 1h: Freeze deploys; incident review
-- Burn Rate **2×** sustained: Reduce change volume
-- Burn Rate **< 1×**: Continue roadmap; schedule chaos tests
+- Burn rate **above 4×** for an hour: Freeze deploys and review
+- Burn rate **2×** sustained: Reduce change volume
+- Burn rate **below 1×**: Carry on; spend budget on chaos tests
 
 <!--
 The listed alert thresholds/actions are illustrative, not universal WAF rules.
@@ -972,83 +849,21 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/mon
 
 # Validating Resilience
 
-<!-- _class: small -->
+![w:1120px center A matrix of load against injected failure: baseline, load testing, chaos engineering, and the two combined](./img/validation-matrix.svg)
 
-<div class="columns">
-<div>
+Start with **critical flows** · define **abort conditions** · run **game days** · track findings
 
-## Why Validate?
-
-- **Early Issue Detection**: Find problems before customers do
-- **Increased Confidence**: Better team preparedness for incidents
-- **Reduced Recovery Time**: Faster MTTR during real outages
-- **Trust Building**: Demonstrate resilience to stakeholders
-
-</div>
-<div>
-
-## How to Validate
-
-- **Start Simple**: Begin with critical paths and core functions
-- **Game Days**: Schedule cross-team incident response exercises
-- **Iterate**: Evolve tests as your architecture changes
-- **Track**: Document findings and improvements
-
-</div>
-</div>
-
----
-
-# Load Testing
-
-<div class="columns">
-<div>
-
-## Key Benefits
-
-- **Prevents Surprises**: Identify capacity issues before production
-- **Validates Scaling**: Ensure your autoscaling works properly
-- **Finds Weaknesses**: Spot resource exhaustion and memory leaks
-- **Cost-Effective**: Much cheaper than emergency scaling during incidents
-
-</div>
-<div>
-
-## Implementation
-
-- **Azure Load Testing**: Managed service with JMeter support
-- **Realistic Load**: Use production-like user patterns and data volumes
-
-</div>
-</div>
-
----
-
-# Chaos Engineering
-
-<!-- _class: small -->
-
-<div class="columns">
-<div>
-
-## Core Principles
-
-- **Controlled Failure**: Introduce failures in controlled environments
-- **Abort Conditions**: Start small and define when to stop
-- **Continuous Process**: Build complexity as confidence increases
-
-</div>
-<div>
-
-## Key Azure Scenarios
-
-- **Availability Zone Outages**: Test zone resilience
-- **Network Latency**: Simulate connectivity issues
-- **Service Throttling**: Test quota and limit handling
-- **Identity Failures**: Test credential expiration response
-
-</div>
-</div>
+<!--
+Load testing alone shows capacity limits and whether autoscaling keeps up, using
+production-like user patterns and data volumes. Chaos engineering alone shows
+how the workload behaves when a zone, dependency, or credential fails, in a
+controlled environment with a known rollback.
+The top-right cell is where real incidents live: a failure while the system is
+busy. The next slide gives a worked experiment for it.
+Start small with critical paths, agree abort conditions before injecting
+anything, rehearse the response as a cross-team game day, and evolve the tests
+as the architecture changes.
+-->
 
 ---
 
@@ -1062,7 +877,7 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/mon
 | **Protect data** | No duplicate side effects or lost acknowledged operations |
 | **Recover** | Remove the fault; regain the flow SLO without a second surge |
 
-Illustrative test values — not Azure limits or measured results.
+Illustrative test values, not Azure limits or measured results.
 
 <!--
 Use an isolated test environment, representative data, a known-safe rollback,
@@ -1085,12 +900,6 @@ https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttlin
 
 ---
 
-# Disaster Recovery Strategies
-
-![w:1120px center Backup and restore, pilot light, warm standby, and multi-site active, from lower cost to lower RTO](./img/dr-strategies.svg)
-
----
-
 # Incident Response & Continuous Learning
 
 ![w:1120px center Detect, triage, mitigate, communicate, and review in a continuous improvement loop](./img/incident-lifecycle.svg)
@@ -1101,213 +910,87 @@ https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttlin
 
 # Layer 6 of 6: Scale & Acceleration
 
-## Making Reliability Repeatable
+## Get the same result from every team
 
-- Scale the reliability you designed across many workloads and teams
-- Cut the effort with reusable modules (AVM), proactive assessment (APRL), and standardized landing zones
-
----
-
-# [Azure Landing Zones](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/)
-
-## Secure Structure
-
-- Azure Landing Zones create a secure, organized foundation for Azure environments
-- Enforce identity, network, and governance policies at scale
-
-## Reliable Implementation
-
-- A standardized environment supports consistent deployments
-- Simplifies resource management and reduces misconfigurations
+**In this layer**: Reference architectures · design guides · landing zones · AVM · APRL · review checklists
 
 ---
 
-<!-- _footer: "" -->
+# A Repeatable Path: Design, Build, Assess
 
-![bg fit](img/azure-landing-zone-architecture-diagram-hub-spoke.svg)
+![w:1120px center Three repeating stages: design from proven architectures, build on landing zones and verified modules, assess with APRL and checklists, then feed findings back](./img/scale-loop.svg)
+
+<!--
+This is the whole layer on one slide. The first five layers are what one team does for one workload. This loop is how an organization gets the same result from every team without each one rediscovering it. The next three slides are the links for each stage.
+-->
 
 ---
 
-# Reference Architectures & Guidance
+# Design: Start from Proven Architectures
 
 <div class="columns">
 <div>
 
-## [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/)
-- Best practices, reference architectures, design patterns
+## Reference architectures
 
-## [Well-Architected Workloads](https://learn.microsoft.com/en-us/azure/well-architected/workloads)
-- Workload-specific WAF guidance & trade-offs
-
-</div>
-<div>
-
-## [Mission-Critical Workloads](https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview)
-- Designing for max availability & performance
-
-## [Enterprise Web App Patterns](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/enterprise-app-patterns/overview)
-- Prescriptive architecture, code, and configuration
-
-</div>
-</div>
-
----
-
-# Web App Patterns
-
-<div class="columns">
-<div>
-
-**Reliable Web App**
-![w:520px center](./img/reliable-web-app-architecture-plus-optional.svg)
+- [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/): Reference architectures and design patterns
+- [Mission-critical workloads](https://learn.microsoft.com/en-us/azure/well-architected/mission-critical/mission-critical-overview): Design for maximum availability
+- [Enterprise web app patterns](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/enterprise-app-patterns/overview): Architecture, code, and configuration
+- [Well-Architected workloads](https://learn.microsoft.com/en-us/azure/well-architected/workloads): Workload-specific guidance and trade-offs
 
 </div>
 <div>
 
-**Modern Web App**
-![h:400px center](./img/modern-web-app-architecture-plus-optional.svg)
-
-</div>
-</div>
-
----
-
-# Enterprise & Mission-Critical
-
-<div class="columns">
-<div>
-
-**Enterprise App**
-![w:520px center](./img/enterprise-app.png)
-
-</div>
-<div>
-
-**Mission-Critical**
-![h:400px center](./img/mission-critical.png)
-
-</div>
-</div>
-
----
-
-# WAF Design Guides (Design Essentials)
-
-<div class="columns">
-<div>
-
-Prescriptive, **cross-pillar** guidance for specific practices — a newer addition to the framework.
+## WAF design guides
 
 - [Regions & availability zones](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/regions-availability-zones)
-- [Handle transient faults](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-transient-faults)
-- [Throttling](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
+- [Handle transient faults](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-transient-faults) · [Throttling](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
 - [Background jobs](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/background-jobs)
-
-</div>
-<div>
-
-- [Build a monitoring system](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/monitoring)
-- [Health modeling](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/health-modeling)
-- [Disaster recovery (multi-region)](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/disaster-recovery)
-- [Incident management](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/incident-management)
-
-> Bridge principles → implementation
+- [Monitoring](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/monitoring) · [Health modeling](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/health-modeling)
+- [Disaster recovery](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/disaster-recovery) · [Incident management](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/incident-management)
 
 </div>
 </div>
 
 ---
 
-# [Azure Verified Modules (AVM)](https://azure.github.io/Azure-Verified-Modules/)
+# Build: A Standard Foundation, Deployed as Code
 
-<!-- _class: small -->
+| | What it is | Reliability payoff |
+|---|------------|--------------------|
+| **[Azure landing zones](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/)** | Standard subscriptions, identity, network, and policy | Every workload starts behind the same guardrails |
+| **[AVM](https://azure.github.io/Azure-Verified-Modules/) resource modules** | One resource in Bicep or Terraform, WAF-aligned | Fewer one-off misconfigurations |
+| **AVM pattern modules** | Multi-resource architectures | The same proven topology every time |
 
-<div class="columns">
-<div>
-
-## What is AVM?
-
-- **Official Microsoft IaC initiative**: Bicep, Terraform
-- **WAF-aligned**: Review module and version defaults
-- Configure AZs, monitoring, and hardening for your workload
-
-</div>
-<div>
-
-## Module Types
-
-- **🏗️ Resource**: Single resource, secure defaults
-- **🎯 Pattern**: Multi-resource proven architectures
-- **⚙️ Utility**: Reusable helpers (Preview)
-
-> Reduce misconfigurations with standardized, production-tested templates
-
-</div>
-</div>
-
+**Review module defaults**: Set zones, monitoring, and hardening for your workload's targets.
 
 ---
 
-# [APRL: Azure Proactive Resiliency Library](https://github.com/Azure/Azure-Proactive-Resiliency-Library-v2)
+# Assess: Find the Gaps Before an Outage Does
 
-<div class="columns">
-<div>
-
-## What is APRL?
-
-- **Curated catalog** of resiliency recommendations for 100+ Azure services
-- **Azure Resource Graph queries** to find non-compliant resources
-- **WAF-aligned** reliability best practices
-- **Open source**: 75+ contributors
-
-</div>
-<div>
-
-## What’s Inside
-
-- 🏗️ **Resource-specific** configuration guidance
-- 🔧 **Specialized workload** patterns
-- 📊 **Ready-to-use ARG queries** for compliance
-- 🛡️ **Assessment & review** tools
-
-</div>
-</div>
+| Tool | What it checks | When to use it |
+|------|----------------|----------------|
+| **[APRL](https://github.com/Azure/Azure-Proactive-Resiliency-Library-v2)** | Resiliency recommendations per Azure service, with Resource Graph queries | Scan deployed resources for gaps |
+| **[Azure Review Checklists](https://github.com/Azure/review-checklists)** | Community design checklists: landing zones, AKS, App Service, SQL, and more | Design reviews before deployment |
+| **[Well-Architected Review](https://learn.microsoft.com/en-us/assessments/azure-architecture-review/)** | Self-assessment against the Reliability pillar | Periodic workload reviews |
 
 ---
 
-# [Azure Review Checklists](https://github.com/Azure/review-checklists)
+# Reliability Maturity Model
 
-<div class="columns">
-<div>
+![w:1120px center Five rising steps from level 1, get resilient, to level 5, stay resilient; each level builds on the one before](./img/maturity-model.svg)
 
-## What They Are
-
-- **Design validation tool** for Azure architectures
-- **Community-driven** best practice checklists
-- **Proactive issue detection** before deployment
-
-</div>
-<div>
-
-## Coverage
-
-- Landing Zones, AKS, App Service, SQL
-- Networking, Cost Optimization, DevOps
-- AI Landing Zone, Spring Apps, SAP
-- Standardized reviews across teams & projects
-
-</div>
-</div>
+Find your **current level**, then plan the next step · [Reliability maturity model](https://learn.microsoft.com/en-us/azure/well-architected/reliability/maturity-model)
 
 ---
 
 # Key Takeaways
 
 - **Requirements**: Set SLOs and RTO/RPO per flow; agree trade-offs early
-- **Architecture**: Map dependencies, run FMA, remove single points of failure
-- **Infrastructure**: Use zones and regions deliberately; size for a zone loss
-- **Software**: One retry owner, throttling along the whole path, rate-limited recovery
-- **Operations**: Watch burn rate, deploy safely, test load and failure together
+- **Architecture**: Map dependencies, run FMA, contain failures in stamps, pick a DR strategy
+- **Infrastructure**: Use zones and regions deliberately; replicate data; size for a zone loss
+- **Software**: One retry owner, idempotent writes, throttling along the whole path
+- **Operations**: Model health, watch burn rate, deploy safely, test load and failure together
 - **Scale**: Repeat it with landing zones, AVM, and APRL
 
 ---
@@ -1321,8 +1004,6 @@ Prescriptive, **cross-pillar** guidance for specific practices — a newer addit
 ---
 
 # Thank You!
-
-<!-- _class: small -->
 
 <div class="columns">
 <div>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="400" viewBox="-2 -2 1124 404" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Design, build, assess loop</title>
+<desc id="d">Three stages repeat for every workload. Design from the Architecture Center, reference architectures and WAF design guides. Build with Azure landing zones, Azure Verified Modules and Azure Policy guardrails. Assess with APRL, review checklists and the Well-Architected Review. Findings feed back into the design.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#164a75"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#164a75"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45a00"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#b45a00"/></marker></defs>
+<rect x="0" y="0" width="350" height="318" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="0" y="0" width="350" height="86" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="175" y="28.7" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">1 · Design</text>
+<text x="175" y="61.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Start from proven designs</text>
+<rect x="20" y="104" width="310" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="175" y="131" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Azure Architecture Center</text>
+<rect x="20" y="172" width="310" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="175" y="199" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Reference architectures</text>
+<rect x="20" y="240" width="310" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="175" y="267" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">WAF design guides</text>
+<line x1="350" y1="43" x2="383" y2="43" stroke="#164a75" stroke-width="4" marker-end="url(#m0)"/>
+<rect x="385" y="0" width="350" height="318" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="385" y="0" width="350" height="86" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="28.7" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">2 · Build</text>
+<text x="560" y="61.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Deploy the same way every time</text>
+<rect x="405" y="104" width="310" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="560" y="131" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Azure landing zones</text>
+<rect x="405" y="172" width="310" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="560" y="199" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Azure Verified Modules</text>
+<rect x="405" y="240" width="310" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="560" y="267" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Azure Policy guardrails</text>
+<line x1="735" y1="43" x2="768" y2="43" stroke="#164a75" stroke-width="4" marker-end="url(#m0)"/>
+<rect x="770" y="0" width="350" height="318" rx="10" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<rect x="770" y="0" width="350" height="86" rx="10" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="945" y="28.7" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">3 · Assess</text>
+<text x="945" y="61.2" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff">Find the gaps continuously</text>
+<rect x="790" y="104" width="310" height="54" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="945" y="131" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">APRL</text>
+<rect x="790" y="172" width="310" height="54" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="945" y="199" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Azure Review Checklists</text>
+<rect x="790" y="240" width="310" height="54" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="945" y="267" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Well-Architected Review</text>
+<path d="M945 318 V362 H175 V324" fill="none" stroke="#b45a00" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<rect x="330" y="344" width="460" height="36" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="560" y="362" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#b45a00" font-weight="700">Feed findings back into the design</text>
+</svg>

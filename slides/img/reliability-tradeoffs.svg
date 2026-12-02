@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="416" viewBox="-2 -2 1124 420" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Reliability trade-offs with other pillars</title>
+<desc id="d">For cost, security, operational excellence and performance, what more reliability means on one side and what less reliability means on the other.</desc>
+<defs></defs>
+<text x="210" y="18" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#164a75" font-weight="700">More reliability means…</text>
+<text x="910" y="18" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#b45a00" font-weight="700">Less reliability means…</text>
+<line x1="420" y1="90" x2="700" y2="90" stroke="#b8cee0" stroke-width="3"/>
+<rect x="0" y="48" width="420" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="210" y="75.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Redundancy, monitoring,</text>
+<text x="210" y="104.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">over-provisioning</text>
+<rect x="700" y="48" width="420" height="84" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="910" y="75.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Right-sized, single-region,</text>
+<text x="910" y="104.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">simpler operations</text>
+<rect x="440" y="48" width="240" height="84" rx="42" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="74.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Cost</text>
+<text x="560" y="105.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Optimization</text>
+<line x1="420" y1="184" x2="700" y2="184" stroke="#b8cee0" stroke-width="3"/>
+<rect x="0" y="142" width="420" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="210" y="169.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Larger attack surface,</text>
+<text x="210" y="198.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">patches may be delayed</text>
+<rect x="700" y="142" width="420" height="84" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="910" y="169.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Smaller attack surface,</text>
+<text x="910" y="198.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">faster patching</text>
+<rect x="440" y="142" width="240" height="84" rx="42" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="184" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Security</text>
+<line x1="420" y1="278" x2="700" y2="278" stroke="#b8cee0" stroke-width="3"/>
+<rect x="0" y="236" width="420" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="210" y="263.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Complex architecture,</text>
+<text x="210" y="292.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">extensive DR testing</text>
+<rect x="700" y="236" width="420" height="84" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="910" y="263.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Simpler systems,</text>
+<text x="910" y="292.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">less overhead</text>
+<rect x="440" y="236" width="240" height="84" rx="42" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="262.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Operational</text>
+<text x="560" y="293.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Excellence</text>
+<line x1="420" y1="372" x2="700" y2="372" stroke="#b8cee0" stroke-width="3"/>
+<rect x="0" y="330" width="420" height="84" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="210" y="357.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Replication latency,</text>
+<text x="210" y="386.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">failover overhead</text>
+<rect x="700" y="330" width="420" height="84" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="910" y="357.7" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Lean deployments,</text>
+<text x="910" y="386.3" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">tuned for speed</text>
+<rect x="440" y="330" width="240" height="84" rx="42" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="356.4" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Performance</text>
+<text x="560" y="387.6" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Efficiency</text>
+</svg>
