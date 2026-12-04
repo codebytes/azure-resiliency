@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="300" viewBox="-2 -2 1124 304" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zonal resources</title>
+<desc id="d">A load balancer that you configure sends traffic to separate app and data resources, each pinned to one of three availability zones. You deploy to each zone, replicate data, and fail over.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<rect x="435" y="0" width="250" height="56" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Load balancer</text>
+<rect x="30" y="90" width="320" height="140" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="190" y="114" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 1</text>
+<rect x="45" y="145" width="135" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="112.5" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App</text>
+<rect x="200" y="145" width="135" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="267.5" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Data</text>
+<line x1="500" y1="58" x2="190" y2="87" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="400" y="90" width="320" height="140" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="560" y="114" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 2</text>
+<rect x="415" y="145" width="135" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="482.5" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App</text>
+<rect x="570" y="145" width="135" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="637.5" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Data</text>
+<line x1="560" y1="58" x2="560" y2="87" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="770" y="90" width="320" height="140" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="930" y="114" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 3</text>
+<rect x="785" y="145" width="135" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="852.5" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">App</text>
+<rect x="940" y="145" width="135" height="60" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="1007.5" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Data</text>
+<line x1="620" y1="58" x2="930" y2="87" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<text x="560" y="268" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#b45a00" font-weight="700">You deploy to each zone, replicate data, and fail over</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="300" viewBox="-2 -2 1124 304" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Zone-redundant resources</title>
+<desc id="d">One endpoint leads to one zone-redundant resource with a replica in each of three zones. Zone 2 is down and Azure routes around it.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<rect x="435" y="0" width="250" height="56" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="560" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">One endpoint</text>
+<line x1="560" y1="58" x2="560" y2="87" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="30" y="90" width="1060" height="140" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="560" y="113" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">One zone-redundant resource</text>
+<rect x="50" y="135" width="300" height="80" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="200" y="160.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 1</text>
+<text x="200" y="190.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">replica</text>
+<rect x="410" y="135" width="300" height="80" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="560" y="160.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 2</text>
+<text x="560" y="190.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">zone down</text>
+<rect x="770" y="135" width="300" height="80" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="920" y="160.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 3</text>
+<text x="920" y="190.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">replica</text>
+<text x="560" y="268" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#107c10" font-weight="700">Azure replicates the data and routes around the failed zone</text>
+</svg>

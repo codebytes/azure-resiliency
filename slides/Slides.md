@@ -353,20 +353,10 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
 
 # Active-Active vs. Active-Passive
 
-<div class="columns">
-<div>
+![w:1120px center In active-active, Front Door sends traffic to two active regions that replicate data both ways; in active-passive, traffic goes to the primary and a standby region takes over on failover](./img/active-active-passive.svg)
 
-**Active-Active**: Multiple instances process requests simultaneously
-![width:500px center](img/active-active.png)
-
-</div>
-<div>
-
-**Active-Passive**: Primary instance processes traffic; secondary is on standby
-![width:500px center](img/active-passive.png)
-
-</div>
-</div>
+- **Active-active**: Lowest RTO; size each region for full load and handle write conflicts
+- **Active-passive**: Simpler data; failover takes time and has to be tested
 
 ---
 
@@ -388,29 +378,19 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
 
 # Shared Responsibility for Reliability
 
-<div class="columns">
-<div>
+![w:1120px center Three levels: you own your application, resilience capabilities are shared, and Microsoft owns the core platform](./img/shared-responsibility-reliability.svg)
 
-![width:500px](./img/shared-responsibility.svg)
+A service SLA covers the platform. The reliability of your workload is yours to design.
 
-
-Azure provides service SLAs; you own workload reliability
-
-</div>
-<div>
-
-## What you own
-
-| Layer | You own |
-|-------|---------------|
-| **Data** | Backups, replication, encryption |
-| **Application** | Retries, circuit breakers, probes |
-| **Identity** | MFA, break-glass accounts |
-| **Network** | Redundant paths, ExpressRoute |
-| **Config** | Zones, regions, scaling rules |
-
-</div>
-</div>
+<!--
+Microsoft Learn describes three levels: core platform reliability, which
+Microsoft owns; resilience-enhancing capabilities such as availability zones,
+geo-replication, and backup, which Azure provides and you choose and configure;
+and your applications, which you design, test, and operate.
+The middle layer is where most gaps are: the feature exists but was never
+turned on, or was turned on and never tested.
+Source: https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility
+-->
 
 ---
 
@@ -447,13 +427,12 @@ Pairing does not fail over for you: design and test it
 
 # Azure Availability Zones
 
-- Physically separate datacenters within a region
-- Independent power, cooling, and networking
-- Low-latency connections; measure for your workload
+![w:1120px center An Azure region with three availability zones, each with one or more datacenters, connected by low-latency links](./img/availability-zones.svg)
+
+- Each zone has independent power, cooling, and networking
+- Latency between zones is low, but measure it for your workload
 - Maintenance and failover behavior vary by service
 - [Regions with availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-region-support)
-
-![bg right:45% fit](img/az-diagram.png)
 
 ---
 
@@ -472,21 +451,19 @@ Pairing does not fail over for you: design and test it
 
 # Zonal Resources
 
-- Pinned to a specific availability zone
-- **You** manage replication, load balancing, and failover
-- Deploy to several zones for zone-level protection
+![w:1120px center A load balancer sends traffic to app and data resources pinned to each of three zones; you deploy, replicate, and fail over](./img/zonal.svg)
 
-![bg right fit](./img/zonal-3.png)
+- Each resource is pinned to the zone you choose
+- One zonal resource is not zone-resilient; deploy to several zones
 
 ---
 
 # Zone-Redundant Resources
 
-- Spread automatically across multiple availability zones
-- Microsoft manages request distribution and data replication
-- Automatic failover if a zone goes down
+![w:1120px center One endpoint leads to one zone-redundant resource with a replica in each zone; zone 2 is down and Azure routes around it](./img/zone-redundant.svg)
 
-![bg fit right](./img/zone-redundant.png)
+- You deploy one resource; Azure spreads it across zones
+- Failover is automatic, but clients still see dropped connections and must retry
 
 ---
 
