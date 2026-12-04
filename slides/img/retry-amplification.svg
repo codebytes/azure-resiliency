@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="270" viewBox="-2 -2 1124 274" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Nested retries multiply</title>
+<desc id="d">A client sends one request. The gateway, the API, and the SDK each make up to three attempts, so the dependency can receive 27 calls.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<text x="560" y="22" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Each layer makes up to 3 attempts: 1 try + 2 retries</text>
+<rect x="0" y="70" width="170" height="90" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="85" y="100.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Client</text>
+<text x="85" y="130.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">1 request</text>
+<rect x="237.5" y="70" width="170" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="322.5" y="100.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Gateway</text>
+<text x="322.5" y="130.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">3 attempts</text>
+<rect x="475" y="70" width="170" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="560" y="100.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">API</text>
+<text x="560" y="130.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">3 attempts</text>
+<rect x="712.5" y="70" width="170" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="797.5" y="100.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">SDK</text>
+<text x="797.5" y="130.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">3 attempts</text>
+<rect x="950" y="70" width="170" height="90" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="1035" y="100.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Dependency</text>
+<text x="1035" y="130.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">27 calls</text>
+<line x1="172" y1="115" x2="235" y2="115" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<text x="203.5" y="90" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">1</text>
+<line x1="409.5" y1="115" x2="472.5" y2="115" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<text x="441" y="90" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">3</text>
+<line x1="647" y1="115" x2="710" y2="115" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<text x="678.5" y="90" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">9</text>
+<line x1="884.5" y1="115" x2="947.5" y2="115" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<text x="916" y="90" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#a4262c" font-weight="700">27</text>
+<rect x="0" y="200" width="1120" height="60" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="560" y="230" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a">One layer owns retries for each dependency. The others pass the error up.</text>
+</svg>

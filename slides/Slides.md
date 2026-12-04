@@ -54,20 +54,25 @@ _Microsoft_
 
 - Failures are inevitable in distributed systems
 - They cost revenue, reputation, and customer trust
-- A reliable system keeps serving users when things go wrong:
-  - Performance holds steady through a failure
-  - Features degrade instead of the whole system going down
-  - Recovery happens within a time the business accepted
+- A reliable system keeps serving users when things go wrong
 
 ---
 
 # Reliability: Resilient, Recoverable, Available
 
-The WAF frames reliability as three distinct properties:
+| Property | What it means | Example |
+| --- | --- | --- |
+| **Resilient** | Keeps working through a fault, at full or reduced function | A zone fails and traffic shifts to the other two |
+| **Recoverable** | Restored within an agreed time and data loss when a fault is too big to absorb | A region fails and you fail over to a second one |
+| **Available** | Users can reach it, at the promised quality, when promised | Checkout succeeds for 99.95% of requests this month |
 
-- **Resilient**: Detect and withstand faults, degrade gracefully
-- **Recoverable**: Restore within the agreed RTO/RPO when resilience is exceeded
-- **Available**: Users access the workload at the promised quality
+You build the first two. Availability is the result users see.
+
+<!--
+These three definitions come from the Well-Architected Framework reliability design principles. Resilient and recoverable are properties you design and build; available is the outcome users experience when both work.
+"Agreed time and data loss" are the recovery targets RTO and RPO, defined in Layer 1.
+Source: https://learn.microsoft.com/azure/well-architected/reliability/principles
+-->
 
 ---
 
@@ -297,43 +302,48 @@ section { padding-block: 35px; }
 - Redundancy across zones and instances
 - Load balancing and partitioning
 - Automated failover runbooks
-- **Delete protection** via Azure resource locks on redundant components
+- Leader election for singleton workers
+- **Delete protection** with Azure resource locks
 
 </div>
 </div>
 
 ---
 
-# Limit the Blast Radius with Failure Domains
+# Limit the Blast Radius with Deployment Stamps
 
 ![w:1120px center Global routing sends traffic to three independent stamps; an outage in one stamp leaves tenants on the others unaffected](./img/deployment-stamps.svg)
 
-<div class="columns3">
-<div>
-
-**[Deployment Stamps](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)**: Independent copies of the full stack, each serving a subset of tenants
-
-</div>
-<div>
-
-**[Geode](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)**: Every region can serve any request over geo-replicated data
-
-</div>
-<div>
-
-**[Bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)**: Separate pools so one consumer cannot exhaust shared resources
-
-</div>
-</div>
+- Each [stamp](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) is an independent copy of the full stack for a subset of tenants
+- An outage or a bad release stays inside one stamp
+- The cost is tenant placement, cross-stamp routing, and cross-stamp reporting
 
 <!--
 Stamps (also called scale units or cells) run and deploy independently, so an
 outage or a bad release stays inside one stamp. They also give you deployment
-rings for safe rollout. Deploy at least two, define them as code, and plan for
-cross-stamp reporting and routing: both add cost and complexity.
-Stamps assign each tenant to one deployment. Geodes let any deployment serve any
-user, which needs geo-replicated data and tolerance for replication lag and
-concurrent writes. The two can be combined.
+rings for safe rollout. Deploy at least two and define them as code.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
+-->
+
+---
+
+# Stamps or Geodes: Who Serves Each Request?
+
+| | Deployment stamps | Geodes |
+| --- | --- | --- |
+| **Routing** | Each tenant is assigned to one stamp | Any region can serve any request |
+| **Data** | Separate in each stamp | Geo-replicated across all regions |
+| **When one fails** | Its tenants are affected; the rest are not | Traffic moves to the remaining regions |
+| **You accept** | Tenant placement and moves; cross-stamp reporting | Replication lag and concurrent writes |
+
+The two can be combined: geodes for the global entry tier, stamps behind it.
+
+Sharding applies the stamp idea to data alone: each shard holds a subset of tenants.
+
+<!--
+Stamps limit how many users a failure reaches. Geodes let users route around a
+failed region, which needs a data store built for multi-region writes, such as
+Azure Cosmos DB, and an application that tolerates replication lag.
 Sources:
 https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
 https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
@@ -580,29 +590,21 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/sca
 
 ## Write code that expects its dependencies to fail
 
-**In this layer**: Timeout · retry · throttling · idempotency · circuit breaker · health endpoints
+**In this layer**: Retry · throttling · idempotency · circuit breaker · bulkhead · health checks
 
 ---
 
 # Resilience Patterns
 
-<!-- _footer: "" -->
-
-<style scoped>
-
-td, th { padding: 3px 6px; }
-</style>
 | Pattern | Problem it solves | Watch for |
-|---------|----------------|--------------------|
+| --- | --- | --- |
 | **Timeout** | Calls hang on a slow dependency | Fit the end-to-end deadline |
-| **Retry + backoff + jitter** | Transient faults | Cap attempts; honor server delays |
-| **Circuit breaker** | A failing dependency cascades | Trip on errors or latency; probe to reopen |
-| **Bulkhead** | One consumer exhausts shared resources | Separate pools, queues, compute |
+| **Retry** | Transient faults | Backoff and jitter; cap attempts |
+| **Circuit breaker** | A failing dependency cascades | Trip on errors or latency |
+| **Bulkhead** | One consumer exhausts a shared pool | Separate pools and queues |
 | **Dead-letter queue** | Bad messages block the queue | Monitor, alert, and replay |
-| **Throttling** | Overload and noisy neighbors | Bound load; return retry guidance |
-| **Graceful degradation** | One failed feature breaks the rest | Feature flags, fallback data |
-
-[Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
+| **Throttling** | Overload and noisy neighbors | Shed low-priority work first |
+| **Fallback** | One failed feature breaks the rest | Feature flags; serve cached data |
 
 <!--
 Do not default to a timeout below expected p95 latency: that can manufacture
@@ -614,15 +616,17 @@ established techniques rather than newly introduced Azure service features.
 Sources:
 https://learn.microsoft.com/en-us/azure/well-architected/whats-new
 https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-transient-faults
+https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling
 -->
 
 ---
 
 # Three Retry Layers Can Make 27 Attempts
 
-![w:1050px h:350px center Three total attempts at each of three nested layers can produce 27 downstream attempts](./img/retry-amplification.drawio.svg)
+![w:1120px center Three attempts at each of three nested layers can send 27 calls to the dependency](./img/retry-amplification.svg)
 
-**3 × 3 × 3 = 27 downstream attempts** for one logical operation.
+- Check what the SDK already retries before adding a library, mesh, or gateway retry
+- If more than one layer retries, share one attempt budget and one deadline
 
 <!--
 Each three includes the initial attempt plus two retries. This is the worst
@@ -638,9 +642,10 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/h
 
 # Throttling Belongs Along the Whole Path
 
-![w:1080px h:365px center Ingress, internal, and egress boundaries protect the call path while state-aware policies respond to health](./img/throttling-boundaries.drawio.svg)
+![w:1120px center Ingress, internal, and egress limits sit between the caller and the dependency, and state-aware limits tighten all three](./img/throttling-boundaries.svg)
 
-**Ingress → internal → egress**, with **state-aware** limits across boundaries.
+- A gateway limit alone misses internal callers, fan-out, and outbound calls
+- Limit what saturates: request rate, concurrency, cost, or queue depth
 
 <!--
 The new WAF guide identifies these four types. Gateway-only throttling misses
@@ -661,16 +666,16 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/t
 
 ---
 
-# Make Throttling a Retry Contract
+# Four Checks Before Any Retry
 
-| Before another attempt | Required decision |
-|------------------------|-------------------|
+| Check | Decide |
+| --- | --- |
 | **Transient?** | Follow this dependency's error code and retry guidance |
 | **Safe?** | Confirm idempotency, deduplication, or the previous outcome |
 | **Attempts left?** | Count SDK and application attempts together |
 | **Time left?** | Fit the server delay and next attempt inside the deadline |
 
-**Retry-After: 2 s with 1.1 s left? Do not retry inside that request.**
+Example: `Retry-After` is 2 s and the deadline has 1.1 s left, so fail now instead of retrying.
 
 <!--
 Never retry earlier than the service's minimum delay. Use bounded backoff and
@@ -720,17 +725,47 @@ https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messag
 
 ---
 
+# Transactional Outbox: Save and Publish Together
+
+![w:1120px center With a dual write the order is saved but the publish fails and the event is lost; with an outbox the order and message are saved in one transaction and a relay publishes to the broker](./img/outbox.svg)
+
+- Write the business change and the outgoing message in **one database transaction**
+- A relay publishes from the [outbox](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos) at least once, so consumers must be idempotent
+
+<!--
+Idempotency makes a repeated message harmless. The outbox covers the opposite
+case: the database write succeeds and the publish never happens, because of a
+network error, a broker outage, or a host failure between the two steps.
+On Azure: Cosmos DB transactional batch plus the change feed as the relay, or a
+relational outbox table with a polling worker. Service Bus duplicate detection
+helps but only inside its window. Monitor the relay backlog and alert when it
+stops shrinking. Libraries such as NServiceBus and MassTransit include an outbox.
+Source: https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos
+-->
+
+---
+
 # Circuit Breaker State Machine
 
-![w:920px center](./img/circuit-breaker.drawio.svg)
+![w:1120px center Closed passes calls; failures open the breaker; after a timeout it goes half-open; a successful probe closes it and a failed probe opens it again](./img/circuit-breaker.svg)
+
+Scope each breaker to one dependency, and trip on latency as well as errors.
+
+<!--
+Closed: calls pass and failures are counted. Open: calls fail immediately, which
+gives the dependency room to recover and frees the caller's threads.
+Half-open: a limited number of trial calls decide whether to close or reopen.
+A breaker shared across dependencies blocks healthy traffic along with the bad.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
+-->
 
 ---
 
 # Recovery Needs a Rate Limit Too
 
-![w:1080px h:350px center A scoped circuit breaker moves from open through bounded probes to a gradual traffic ramp under a safe dependency budget](./img/controlled-recovery.drawio.svg)
+![w:1120px center Recovery moves from open, through a few trial calls, to a gradual traffic ramp that advances only while latency and saturation stay safe](./img/controlled-recovery.svg)
 
-Do not release **new work + retries + backlog + cache fills** all at once.
+Do not release new work, retries, backlog, and cache fills all at once.
 
 <!--
 Ramp percentages are illustrative shares of a measured safe dependency budget,
@@ -744,6 +779,23 @@ Recheck deadlines before dispatch. Drop only explicitly discardable,
 recomputable work; do not discard accepted orders to make a queue look healthy.
 Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling
 Practices: TP-5, TP-7, TP-8, and TP-12.
+-->
+
+---
+
+# Bulkheads: Isolate Resources Inside a Service
+
+![w:1120px center With one shared connection pool a heavy Reports workload exhausts it and Checkout and Search fail too; with a pool per consumer only Reports is affected](./img/bulkhead.svg)
+
+- A [bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead) gives each consumer its own pool of connections, threads, or compute
+- Size each pool for its own load, and reject or queue work when it is full
+
+<!--
+Stamps isolate whole deployments. Bulkheads apply the same idea inside one
+service, so a slow dependency or a heavy consumer cannot take every resource.
+Examples: a separate HttpClient connection limit per downstream service,
+separate queues and consumers per workload, separate node pools in AKS.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
 -->
 
 ---
@@ -945,6 +997,34 @@ https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttlin
 # Incident Response & Continuous Learning
 
 ![w:1120px center Detect, triage, mitigate, communicate, and review in a continuous improvement loop](./img/incident-lifecycle.svg)
+
+<div class="columns">
+<div>
+
+**During the incident**
+
+- One incident commander
+- Mitigate first, diagnose later
+- Update stakeholders on a schedule
+
+</div>
+<div>
+
+**After the incident**
+
+- Blameless review within days
+- Every action has an owner and a date
+- Update FMA, tests, and alerts
+
+</div>
+</div>
+
+<!--
+The loop only closes if review actions get done. Track them like any other
+work, and update the failure mode analysis, runbooks, alerts, and chaos tests
+with what the incident showed.
+Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/incident-management
+-->
 
 ---
 
