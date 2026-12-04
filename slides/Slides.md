@@ -353,20 +353,10 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
 
 # Active-Active vs. Active-Passive
 
-<div class="columns">
-<div>
+![w:1120px center In active-active, Front Door sends traffic to two active regions that replicate data both ways; in active-passive, traffic goes to the primary and a standby region takes over on failover](./img/active-active-passive.svg)
 
-**Active-Active**: Multiple instances process requests simultaneously
-![width:500px center](img/active-active.png)
-
-</div>
-<div>
-
-**Active-Passive**: Primary instance processes traffic; secondary is on standby
-![width:500px center](img/active-passive.png)
-
-</div>
-</div>
+- **Active-active**: Lowest RTO; size each region for full load and handle write conflicts
+- **Active-passive**: Simpler data; failover takes time and has to be tested
 
 ---
 
@@ -388,29 +378,23 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
 
 # Shared Responsibility for Reliability
 
-<div class="columns">
-<div>
+![w:1120px center A matrix of reliability responsibilities across IaaS, PaaS, and SaaS: workload design is always yours, platform capabilities are shared on PaaS, and hosts and datacenters are always Microsoft](./img/shared-responsibility-reliability.svg)
 
-![width:500px](./img/shared-responsibility.svg)
+**Shared** means Azure provides the capability and you enable, configure, and test it.
 
-
-Azure provides service SLAs; you own workload reliability
-
-</div>
-<div>
-
-## What you own
-
-| Layer | You own |
-|-------|---------------|
-| **Data** | Backups, replication, encryption |
-| **Application** | Retries, circuit breakers, probes |
-| **Identity** | MFA, break-glass accounts |
-| **Network** | Redundant paths, ExpressRoute |
-| **Config** | Zones, regions, scaling rules |
-
-</div>
-</div>
+<!--
+This matrix adapts the familiar shared responsibility model to reliability. It
+is a simplification: the split varies by service, so check each service's
+reliability guide.
+Microsoft Learn describes three levels: core platform reliability, which
+Microsoft owns; resilience-enhancing capabilities such as availability zones,
+geo-replication, and backup, which Azure provides and you choose and configure;
+and your applications, which you design, test, and operate.
+Most gaps are in the shared cells: the feature exists but was never turned on,
+or was turned on and never tested. A service SLA covers the platform, not the
+workload you build on it.
+Source: https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility
+-->
 
 ---
 
@@ -447,13 +431,12 @@ Pairing does not fail over for you: design and test it
 
 # Azure Availability Zones
 
-- Physically separate datacenters within a region
-- Independent power, cooling, and networking
-- Low-latency connections; measure for your workload
+![w:1120px center An Azure region with three availability zones, each with one or more datacenters, connected by low-latency links](./img/availability-zones.svg)
+
+- Each zone has independent power, cooling, and networking
+- Latency between zones is low, but measure it for your workload
 - Maintenance and failover behavior vary by service
 - [Regions with availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-region-support)
-
-![bg right:45% fit](img/az-diagram.png)
 
 ---
 
@@ -470,23 +453,21 @@ Pairing does not fail over for you: design and test it
 
 ---
 
-# Zonal Resources
+# Zonal: You Handle a Zone Failure
 
-- Pinned to a specific availability zone
-- **You** manage replication, load balancing, and failover
-- Deploy to several zones for zone-level protection
+![w:1120px center A load balancer over a VM and disk pinned to each of three zones; zone 2 is down, and detecting, redirecting, and protecting data are all yours](./img/zonal.svg)
 
-![bg right fit](./img/zonal-3.png)
+- **Examples**: VMs, managed disks, and any service you pin to one zone
+- One zonal resource is not zone-resilient; you build the resilience across zones
 
 ---
 
-# Zone-Redundant Resources
+# Zone-Redundant: Azure Handles a Zone Failure
 
-- Spread automatically across multiple availability zones
-- Microsoft manages request distribution and data replication
-- Automatic failover if a zone goes down
+![w:1120px center One endpoint over one zone-redundant resource with a replica per zone; zone 2 is down, and Azure detects, redirects, and has already replicated the data](./img/zone-redundant.svg)
 
-![bg fit right](./img/zone-redundant.png)
+- **Examples**: Azure SQL Database, Storage with ZRS, App Service, Cosmos DB
+- Your part: clients see dropped connections during failover, so retry
 
 ---
 
@@ -866,13 +847,70 @@ https://learn.microsoft.com/en-us/azure/cosmos-db/troubleshoot-request-rate-too-
 
 ---
 
+# Aspire: This Layer as Service Defaults
+
+One call, `builder.AddServiceDefaults()`, applies these patterns to every .NET service:
+
+| Default | What you get | Check before production |
+| --- | --- | --- |
+| **HTTP resilience** | Timeouts, 3 retries with jitter, circuit breaker, concurrency limit | Retries include POST; turn off for unsafe methods |
+| **Health endpoints** | `/health` for readiness, `/alive` for liveness | Mapped only in development by default |
+| **Telemetry** | OpenTelemetry logs, metrics, and traces | Point the exporter at your backend |
+| **Service discovery** | Call services by name instead of fixed URLs | Endpoints come from configuration |
+
+<!--
+The service defaults project is plain code in your solution, so read it and
+change it. It adds the standard resilience handler from
+Microsoft.Extensions.Http.Resilience to every HttpClient: a concurrency limiter
+(1,000 permits), a 30 second total timeout, 3 retries with exponential backoff
+and jitter starting at 2 seconds, a circuit breaker (10% failure ratio over 30
+seconds, minimum 100 requests, 5 second break), and a 10 second attempt timeout.
+It honors Retry-After. It retries every HTTP method unless you call
+DisableForUnsafeHttpMethods, which matters for the idempotency slide.
+The template maps the health endpoints only in development because exposing
+them has security implications; map them deliberately for your probes.
+You can use service defaults without the Aspire AppHost.
+Sources:
+https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience
+https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel
+https://aspire.dev
+-->
+
+---
+
 <!-- _class: divider -->
 
 # Layer 5 of 6: Operations & Observability
 
 ## Detect problems fast, respond, and learn from them
 
-**In this layer**: Health modeling · burn-rate alerts · safe deployment · load & chaos testing · incident response
+**In this layer**: Telemetry · health models · error budgets · deployment · testing · incidents
+
+---
+
+# Telemetry First: Instrument with OpenTelemetry
+
+![w:1120px center Services with the OpenTelemetry SDK send traces, metrics, and logs over OTLP to Azure Monitor, which feeds the health model, alerts, and dashboards](./img/telemetry-pipeline.svg)
+
+| Signal | Question it answers | Reliability use |
+| --- | --- | --- |
+| **Traces** | Where did this request slow down or fail? | Follow a flow across services |
+| **Metrics** | How many, how fast, how often? | SLIs, burn rate, saturation |
+| **Logs** | What exactly happened? | Diagnosis, joined to traces by trace ID |
+
+<!--
+Everything else in this layer depends on telemetry: the health model, burn-rate
+alerts, deployment health gates, and chaos experiments all read these signals.
+OpenTelemetry is vendor-neutral, so the same instrumentation works with Azure
+Monitor, Grafana, or another backend. On Azure, use the Azure Monitor
+OpenTelemetry Distro or export OTLP through a Collector.
+Propagate trace context through queues and background work, not only HTTP, and
+record retries, throttling responses, and circuit breaker state so that
+successful retries do not hide dependency pressure.
+Sources:
+https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-enable
+https://learn.microsoft.com/en-us/azure/well-architected/reliability/monitoring
+-->
 
 ---
 
@@ -882,7 +920,6 @@ https://learn.microsoft.com/en-us/azure/cosmos-db/troubleshoot-request-rate-too-
 
 - Start from critical flows, then map the components and dependencies behind them
 - Define **Healthy**, **Degraded**, and **Unhealthy** from SLO-based signals
-- Instrument with **OpenTelemetry**: traces, metrics, and logs into Azure Monitor
 - Alert when a flow changes state, not on every component metric
 - [Health modeling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/health-modeling) · [Azure Monitor health models](https://learn.microsoft.com/en-us/azure/azure-monitor/health-models/overview)
 
@@ -1106,14 +1143,21 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 ---
 
-# Key Takeaways
+# Next Steps: One per Layer
 
-- **Requirements**: Set SLOs and RTO/RPO per flow; agree trade-offs early
-- **Architecture**: Map dependencies, run FMA, contain failures in stamps, pick a DR strategy
-- **Infrastructure**: Use zones and regions deliberately; replicate and back up data; size for a zone loss
-- **Software**: One retry owner, idempotent writes, throttling along the whole path
-- **Operations**: Model health, watch burn rate, deploy safely, test load and failure together
-- **Scale**: Repeat it with landing zones, AVM, and APRL
+<style scoped>
+table { font-size: 1.05em; }
+td, th { padding: 12px 14px; }
+</style>
+
+| Layer | Start here |
+| --- | --- |
+| **1. Requirements** | Set SLOs and recovery targets per flow, not per system |
+| **2. Architecture** | Map dependencies and contain failures before they spread |
+| **3. Infrastructure** | Choose zones and regions on purpose; replication is not backup |
+| **4. Software** | One retry owner, idempotent writes, limits along the whole path |
+| **5. Operations** | Instrument first, alert on burn rate, test load and failure together |
+| **6. Scale** | Start from proven designs, deploy as code, assess regularly |
 
 ---
 
@@ -1132,11 +1176,12 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 ## Links
 
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
-- [APRL](https://github.com/Azure/Azure-Proactive-Resiliency-Library-v2)
-- [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/)
-- [Azure Review Checklists](https://github.com/Azure/review-checklists)
-- [Enterprise Web Apps](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/enterprise-app-patterns/overview)
+- [WAF reliability pillar](https://learn.microsoft.com/en-us/azure/well-architected/reliability/)
+- [Reliability design patterns](https://learn.microsoft.com/en-us/azure/well-architected/reliability/design-patterns)
+- [Reliability guides by service](https://learn.microsoft.com/en-us/azure/reliability/overview-reliability-guidance)
+- [Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
+- [Well-Architected Review](https://learn.microsoft.com/en-us/assessments/azure-architecture-review/)
+- [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/) and [APRL](https://azure.github.io/Azure-Proactive-Resiliency-Library-v2/)
 
 </div>
 <div>

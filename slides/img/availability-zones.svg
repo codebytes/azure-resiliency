@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="250" viewBox="-2 -2 1124 254" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Availability zones in an Azure region</title>
+<desc id="d">An Azure region contains three availability zones. Each zone has one or more datacenters, and the zones are connected by low-latency links.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0078d4"/></marker></defs>
+<rect x="0" y="0" width="1120" height="250" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="560" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Azure region</text>
+<rect x="30" y="55" width="320" height="110" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="190" y="95.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 1</text>
+<text x="190" y="125.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">One or more datacenters</text>
+<rect x="400" y="55" width="320" height="110" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="560" y="95.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 2</text>
+<text x="560" y="125.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">One or more datacenters</text>
+<rect x="770" y="55" width="320" height="110" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="930" y="95.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Zone 3</text>
+<text x="930" y="125.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">One or more datacenters</text>
+<line x1="353" y1="110" x2="397" y2="110" stroke="#0078d4" stroke-width="2.5" marker-end="url(#m0)" marker-start="url(#m0-s)"/>
+<line x1="723" y1="110" x2="767" y2="110" stroke="#0078d4" stroke-width="2.5" marker-end="url(#m0)" marker-start="url(#m0-s)"/>
+<text x="560" y="208" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Zones are far enough apart to fail separately, and linked with low latency</text>
+</svg>

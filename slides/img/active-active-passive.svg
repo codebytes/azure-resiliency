@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="360" viewBox="-2 -2 1124 364" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Active-active and active-passive</title>
+<desc id="d">In active-active, Front Door sends traffic to two active regions that replicate data both ways. In active-passive, Front Door sends traffic to the primary region, which replicates data to a standby region that receives traffic only on failover.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0078d4"/></marker></defs>
+<rect x="0" y="0" width="540" height="360" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="270" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Active-active</text>
+<rect x="20" y="140" width="170" height="70" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="105" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Front Door</text>
+<rect x="310" y="55" width="210" height="80" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="415" y="80.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Region A</text>
+<text x="415" y="110.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">active</text>
+<rect x="310" y="215" width="210" height="80" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="415" y="240.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Region B</text>
+<text x="415" y="270.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">active</text>
+<line x1="192" y1="160" x2="307" y2="100" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="192" y1="190" x2="307" y2="250" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="415" y1="138" x2="415" y2="212" stroke="#0078d4" stroke-width="2.5" marker-end="url(#m1)" marker-start="url(#m1-s)"/>
+<text x="403" y="175" font-size="22" text-anchor="end" dominant-baseline="central" fill="#0078d4">data</text>
+<text x="270" y="330" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Both regions serve traffic</text>
+<rect x="580" y="0" width="540" height="360" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="850" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Active-passive</text>
+<rect x="600" y="140" width="170" height="70" rx="8" fill="#164a75" stroke="#164a75" stroke-width="2"/>
+<text x="685" y="175" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Front Door</text>
+<rect x="890" y="55" width="210" height="80" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="995" y="80.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Region A</text>
+<text x="995" y="110.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">active</text>
+<rect x="890" y="215" width="210" height="80" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="995" y="240" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Region B</text>
+<text x="995" y="271" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">standby</text>
+<line x1="772" y1="160" x2="887" y2="100" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="772" y1="190" x2="887" y2="250" stroke="#333333" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m0)"/>
+<line x1="995" y1="138" x2="995" y2="212" stroke="#0078d4" stroke-width="2.5" marker-end="url(#m1)"/>
+<text x="983" y="175" font-size="22" text-anchor="end" dominant-baseline="central" fill="#0078d4">data</text>
+<text x="850" y="330" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Standby serves traffic only on failover</text>
+</svg>

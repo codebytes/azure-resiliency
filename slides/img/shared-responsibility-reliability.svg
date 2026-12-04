@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="352" viewBox="-2 -2 1124 356" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Shared responsibility for reliability</title>
+<desc id="d">A matrix of seven reliability responsibilities across IaaS, PaaS, and SaaS. Workload design is always yours. Backup, failover, zone redundancy, and scaling are yours on IaaS and shared on PaaS. Hosts, network, and datacenters are always Microsoft.</desc>
+<defs></defs>
+<text x="600" y="18" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">IaaS</text>
+<text x="810" y="18" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">PaaS</text>
+<text x="1020" y="18" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">SaaS</text>
+<text x="12" y="18" font-size="24" text-anchor="start" dominant-baseline="central" fill="#172b3a" font-weight="700">Responsibility</text>
+<rect x="0" y="40" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="59" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Your design, configuration, and testing</text>
+<rect x="500" y="40" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="600" y="59" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="710" y="40" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="810" y="59" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="920" y="40" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="1020" y="59" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="0" y="85" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="104" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Backups and restore testing</text>
+<rect x="500" y="85" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="600" y="104" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="710" y="85" width="200" height="38" rx="6" fill="#e8f3fb" stroke="#0078d4" stroke-width="1.5"/>
+<text x="810" y="104" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Shared</text>
+<rect x="920" y="85" width="200" height="38" rx="6" fill="#e8f3fb" stroke="#0078d4" stroke-width="1.5"/>
+<text x="1020" y="104" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Shared</text>
+<rect x="0" y="130" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="149" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Cross-region failover</text>
+<rect x="500" y="130" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="600" y="149" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="710" y="130" width="200" height="38" rx="6" fill="#e8f3fb" stroke="#0078d4" stroke-width="1.5"/>
+<text x="810" y="149" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Shared</text>
+<rect x="920" y="130" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="1020" y="149" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="0" y="175" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="194" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Zone redundancy</text>
+<rect x="500" y="175" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="600" y="194" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="710" y="175" width="200" height="38" rx="6" fill="#e8f3fb" stroke="#0078d4" stroke-width="1.5"/>
+<text x="810" y="194" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Shared</text>
+<rect x="920" y="175" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="1020" y="194" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="0" y="220" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="239" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Scaling and capacity</text>
+<rect x="500" y="220" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="600" y="239" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="710" y="220" width="200" height="38" rx="6" fill="#e8f3fb" stroke="#0078d4" stroke-width="1.5"/>
+<text x="810" y="239" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Shared</text>
+<rect x="920" y="220" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="1020" y="239" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="0" y="265" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="284" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">OS and runtime patching</text>
+<rect x="500" y="265" width="200" height="38" rx="6" fill="#fff4e5" stroke="#b45a00" stroke-width="1.5"/>
+<text x="600" y="284" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">You</text>
+<rect x="710" y="265" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="810" y="284" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="920" y="265" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="1020" y="284" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="0" y="310" width="485" height="38" rx="6" fill="#f1f6fc" stroke="#b8cee0" stroke-width="1.5"/>
+<text x="12" y="329" font-size="22" text-anchor="start" dominant-baseline="central" fill="#172b3a">Hosts, network, and datacenters</text>
+<rect x="500" y="310" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="600" y="329" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="710" y="310" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="810" y="329" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+<rect x="920" y="310" width="200" height="38" rx="6" fill="#164a75" stroke="#164a75" stroke-width="1.5"/>
+<text x="1020" y="329" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-weight="700">Microsoft</text>
+</svg>
