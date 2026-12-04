@@ -1145,12 +1145,14 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 # Key Takeaways
 
-- **Requirements**: Set SLOs and RTO/RPO per flow; agree trade-offs early
-- **Architecture**: Map dependencies, run FMA, contain failures in stamps, pick a DR strategy
-- **Infrastructure**: Use zones and regions deliberately; replicate and back up data; size for a zone loss
-- **Software**: One retry owner, idempotent writes, throttling along the whole path
-- **Operations**: Model health, watch burn rate, deploy safely, test load and failure together
-- **Scale**: Repeat it with landing zones, AVM, and APRL
+| Layer | Takeaway |
+| --- | --- |
+| **1. Requirements** | Set SLOs and recovery targets per flow, not per system |
+| **2. Architecture** | Map dependencies and contain failures before they spread |
+| **3. Infrastructure** | Choose zones and regions on purpose; replication is not backup |
+| **4. Software** | One retry owner, idempotent writes, limits along the whole path |
+| **5. Operations** | Instrument first, alert on burn rate, test load and failure together |
+| **6. Scale** | Start from proven designs, deploy as code, assess regularly |
 
 ---
 
@@ -1169,11 +1171,13 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 ## Links
 
-- [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
-- [APRL](https://github.com/Azure/Azure-Proactive-Resiliency-Library-v2)
-- [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/)
-- [Azure Review Checklists](https://github.com/Azure/review-checklists)
-- [Enterprise Web Apps](https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/enterprise-app-patterns/overview)
+- [These slides](https://chris-ayers.com/azure-resiliency/) and [their source](https://github.com/codebytes/azure-resiliency)
+- [WAF reliability pillar](https://learn.microsoft.com/en-us/azure/well-architected/reliability/)
+- [Reliability design patterns](https://learn.microsoft.com/en-us/azure/well-architected/reliability/design-patterns)
+- [Reliability guides by service](https://learn.microsoft.com/en-us/azure/reliability/overview-reliability-guidance)
+- [Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
+- [Well-Architected Review](https://learn.microsoft.com/en-us/assessments/azure-architecture-review/)
+- [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/) and [APRL](https://azure.github.io/Azure-Proactive-Resiliency-Library-v2/)
 
 </div>
 <div>
