@@ -1143,9 +1143,14 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 ---
 
-# Key Takeaways
+# Next Steps: One per Layer
 
-| Layer | Takeaway |
+<style scoped>
+table { font-size: 1.05em; }
+td, th { padding: 12px 14px; }
+</style>
+
+| Layer | Start here |
 | --- | --- |
 | **1. Requirements** | Set SLOs and recovery targets per flow, not per system |
 | **2. Architecture** | Map dependencies and contain failures before they spread |
@@ -1171,7 +1176,6 @@ Find your **current level**, then plan the next step · [Reliability maturity mo
 
 ## Links
 
-- [These slides](https://chris-ayers.com/azure-resiliency/) and [their source](https://github.com/codebytes/azure-resiliency)
 - [WAF reliability pillar](https://learn.microsoft.com/en-us/azure/well-architected/reliability/)
 - [Reliability design patterns](https://learn.microsoft.com/en-us/azure/well-architected/reliability/design-patterns)
 - [Reliability guides by service](https://learn.microsoft.com/en-us/azure/reliability/overview-reliability-guidance)
