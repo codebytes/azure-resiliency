@@ -998,6 +998,34 @@ https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttlin
 
 ![w:1120px center Detect, triage, mitigate, communicate, and review in a continuous improvement loop](./img/incident-lifecycle.svg)
 
+<div class="columns">
+<div>
+
+**During the incident**
+
+- One incident commander
+- Mitigate first, diagnose later
+- Update stakeholders on a schedule
+
+</div>
+<div>
+
+**After the incident**
+
+- Blameless review within days
+- Every action has an owner and a date
+- Update FMA, tests, and alerts
+
+</div>
+</div>
+
+<!--
+The loop only closes if review actions get done. Track them like any other
+work, and update the failure mode analysis, runbooks, alerts, and chaos tests
+with what the incident showed.
+Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/incident-management
+-->
+
 ---
 
 <!-- _class: divider -->
