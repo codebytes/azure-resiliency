@@ -302,7 +302,8 @@ section { padding-block: 35px; }
 - Redundancy across zones and instances
 - Load balancing and partitioning
 - Automated failover runbooks
-- **Delete protection** via Azure resource locks on redundant components
+- Leader election for singleton workers
+- **Delete protection** with Azure resource locks
 
 </div>
 </div>
@@ -336,6 +337,8 @@ Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment
 | **You accept** | Tenant placement and moves; cross-stamp reporting | Replication lag and concurrent writes |
 
 The two can be combined: geodes for the global entry tier, stamps behind it.
+
+Sharding applies the stamp idea to data alone: each shard holds a subset of tenants.
 
 <!--
 Stamps limit how many users a failure reaches. Geodes let users route around a
@@ -587,7 +590,7 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/sca
 
 ## Write code that expects its dependencies to fail
 
-**In this layer**: Timeout · retry · throttling · idempotency · circuit breaker · bulkhead · health checks
+**In this layer**: Retry · throttling · idempotency · circuit breaker · bulkhead · health checks
 
 ---
 
@@ -606,8 +609,8 @@ td, th { padding: 3px 6px; }
 | **Circuit breaker** | A failing dependency cascades | Trip on errors or latency; probe to reopen |
 | **Bulkhead** | One consumer exhausts shared resources | Separate pools, queues, compute |
 | **Dead-letter queue** | Bad messages block the queue | Monitor, alert, and replay |
-| **Throttling** | Overload and noisy neighbors | Bound load; return retry guidance |
-| **Graceful degradation** | One failed feature breaks the rest | Feature flags, fallback data |
+| **Throttling** | Overload and noisy neighbors | Shed low-priority work first; return retry guidance |
+| **Graceful degradation** | One failed feature breaks the rest | Feature flags; serve cached data |
 
 [Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
 
@@ -723,6 +726,26 @@ Standard and Premium; it does not replace idempotent consumer logic.
 Sources:
 https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer
 https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-message-loss-and-duplicates
+-->
+
+---
+
+# Transactional Outbox: Save and Publish Together
+
+![w:1120px center With a dual write the order is saved but the publish fails and the event is lost; with an outbox the order and message are saved in one transaction and a relay publishes to the broker](./img/outbox.svg)
+
+- Write the business change and the outgoing message in **one database transaction**
+- A relay publishes from the [outbox](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos) at least once, so consumers must be idempotent
+
+<!--
+Idempotency makes a repeated message harmless. The outbox covers the opposite
+case: the database write succeeds and the publish never happens, because of a
+network error, a broker outage, or a host failure between the two steps.
+On Azure: Cosmos DB transactional batch plus the change feed as the relay, or a
+relational outbox table with a polling worker. Service Bus duplicate detection
+helps but only inside its window. Monitor the relay backlog and alert when it
+stops shrinking. Libraries such as NServiceBus and MassTransit include an outbox.
+Source: https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos
 -->
 
 ---
