@@ -54,20 +54,25 @@ _Microsoft_
 
 - Failures are inevitable in distributed systems
 - They cost revenue, reputation, and customer trust
-- A reliable system keeps serving users when things go wrong:
-  - Performance holds steady through a failure
-  - Features degrade instead of the whole system going down
-  - Recovery happens within a time the business accepted
+- A reliable system keeps serving users when things go wrong
 
 ---
 
 # Reliability: Resilient, Recoverable, Available
 
-The WAF frames reliability as three distinct properties:
+| Property | What it means | Example |
+| --- | --- | --- |
+| **Resilient** | Keeps working through a fault, at full or reduced function | A zone fails and traffic shifts to the other two |
+| **Recoverable** | Restored within an agreed time and data loss when a fault is too big to absorb | A region fails and you fail over to a second one |
+| **Available** | Users can reach it, at the promised quality, when promised | Checkout succeeds for 99.95% of requests this month |
 
-- **Resilient**: Detect and withstand faults, degrade gracefully
-- **Recoverable**: Restore within the agreed RTO/RPO when resilience is exceeded
-- **Available**: Users access the workload at the promised quality
+You build the first two. Availability is the result users see.
+
+<!--
+These three definitions come from the Well-Architected Framework reliability design principles. Resilient and recoverable are properties you design and build; available is the outcome users experience when both work.
+"Agreed time and data loss" are the recovery targets RTO and RPO, defined in Layer 1.
+Source: https://learn.microsoft.com/azure/well-architected/reliability/principles
+-->
 
 ---
 
