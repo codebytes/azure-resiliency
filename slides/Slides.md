@@ -453,21 +453,21 @@ Pairing does not fail over for you: design and test it
 
 ---
 
-# Zonal Resources
+# Zonal: You Handle a Zone Failure
 
-![w:1120px center A load balancer sends traffic to app and data resources pinned to each of three zones; you deploy, replicate, and fail over](./img/zonal.svg)
+![w:1120px center A load balancer over a VM and disk pinned to each of three zones; zone 2 is down, and detecting, redirecting, and protecting data are all yours](./img/zonal.svg)
 
-- Each resource is pinned to the zone you choose
-- One zonal resource is not zone-resilient; deploy to several zones
+- **Examples**: VMs, managed disks, and any service you pin to one zone
+- One zonal resource is not zone-resilient; you build the resilience across zones
 
 ---
 
-# Zone-Redundant Resources
+# Zone-Redundant: Azure Handles a Zone Failure
 
-![w:1120px center One endpoint leads to one zone-redundant resource with a replica in each zone; zone 2 is down and Azure routes around it](./img/zone-redundant.svg)
+![w:1120px center One endpoint over one zone-redundant resource with a replica per zone; zone 2 is down, and Azure detects, redirects, and has already replicated the data](./img/zone-redundant.svg)
 
-- You deploy one resource; Azure spreads it across zones
-- Failover is automatic, but clients still see dropped connections and must retry
+- **Examples**: Azure SQL Database, Storage with ZRS, App Service, Cosmos DB
+- Your part: clients see dropped connections during failover, so retry
 
 ---
 
