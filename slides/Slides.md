@@ -378,17 +378,21 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
 
 # Shared Responsibility for Reliability
 
-![w:1120px center Three levels: you own your application, resilience capabilities are shared, and Microsoft owns the core platform](./img/shared-responsibility-reliability.svg)
+![w:1120px center A matrix of reliability responsibilities across IaaS, PaaS, and SaaS: workload design is always yours, platform capabilities are shared on PaaS, and hosts and datacenters are always Microsoft](./img/shared-responsibility-reliability.svg)
 
-A service SLA covers the platform. The reliability of your workload is yours to design.
+**Shared** means Azure provides the capability and you enable, configure, and test it.
 
 <!--
+This matrix adapts the familiar shared responsibility model to reliability. It
+is a simplification: the split varies by service, so check each service's
+reliability guide.
 Microsoft Learn describes three levels: core platform reliability, which
 Microsoft owns; resilience-enhancing capabilities such as availability zones,
 geo-replication, and backup, which Azure provides and you choose and configure;
 and your applications, which you design, test, and operate.
-The middle layer is where most gaps are: the feature exists but was never
-turned on, or was turned on and never tested.
+Most gaps are in the shared cells: the feature exists but was never turned on,
+or was turned on and never tested. A service SLA covers the platform, not the
+workload you build on it.
 Source: https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility
 -->
 
