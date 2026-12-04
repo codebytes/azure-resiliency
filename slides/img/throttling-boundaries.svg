@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="300" viewBox="-2 -2 1124 304" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Throttling boundaries along the call path</title>
+<desc id="d">A call passes ingress, internal, and egress limits between the caller and the dependency. State-aware limits tighten all three as latency or saturation rises.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker><marker id="m1-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0078d4"/></marker></defs>
+<rect x="0" y="10" width="190" height="90" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="95" y="55" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Caller</text>
+<rect x="232.5" y="10" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="327.5" y="40.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Ingress</text>
+<text x="327.5" y="70.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">per caller</text>
+<rect x="465" y="10" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="560" y="40.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Internal</text>
+<text x="560" y="70.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">pools, queues</text>
+<rect x="697.5" y="10" width="190" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="792.5" y="40.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Egress</text>
+<text x="792.5" y="70.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">fan-out budget</text>
+<rect x="930" y="10" width="190" height="90" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="1025" y="55" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Dependency</text>
+<line x1="192" y1="55" x2="230.5" y2="55" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="424.5" y1="55" x2="463" y2="55" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="657" y1="55" x2="695.5" y2="55" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="889.5" y1="55" x2="928" y2="55" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="232.5" y="190" width="655" height="90" rx="8" fill="#f1f6fc" stroke="#0078d4" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="560" y="221" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">State-aware limits</text>
+<text x="560" y="252" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Tighten as latency or saturation rises</text>
+<line x1="327.5" y1="188" x2="327.5" y2="104" stroke="#0078d4" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<line x1="560" y1="188" x2="560" y2="104" stroke="#0078d4" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+<line x1="792.5" y1="188" x2="792.5" y2="104" stroke="#0078d4" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#m1)"/>
+</svg>

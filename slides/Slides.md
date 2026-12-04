@@ -596,23 +596,15 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/sca
 
 # Resilience Patterns
 
-<!-- _footer: "" -->
-
-<style scoped>
-
-td, th { padding: 3px 6px; }
-</style>
 | Pattern | Problem it solves | Watch for |
-|---------|----------------|--------------------|
+| --- | --- | --- |
 | **Timeout** | Calls hang on a slow dependency | Fit the end-to-end deadline |
-| **Retry + backoff + jitter** | Transient faults | Cap attempts; honor server delays |
-| **Circuit breaker** | A failing dependency cascades | Trip on errors or latency; probe to reopen |
-| **Bulkhead** | One consumer exhausts shared resources | Separate pools, queues, compute |
+| **Retry** | Transient faults | Backoff and jitter; cap attempts |
+| **Circuit breaker** | A failing dependency cascades | Trip on errors or latency |
+| **Bulkhead** | One consumer exhausts a shared pool | Separate pools and queues |
 | **Dead-letter queue** | Bad messages block the queue | Monitor, alert, and replay |
-| **Throttling** | Overload and noisy neighbors | Shed low-priority work first; return retry guidance |
-| **Graceful degradation** | One failed feature breaks the rest | Feature flags; serve cached data |
-
-[Throttling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling)
+| **Throttling** | Overload and noisy neighbors | Shed low-priority work first |
+| **Fallback** | One failed feature breaks the rest | Feature flags; serve cached data |
 
 <!--
 Do not default to a timeout below expected p95 latency: that can manufacture
@@ -624,15 +616,17 @@ established techniques rather than newly introduced Azure service features.
 Sources:
 https://learn.microsoft.com/en-us/azure/well-architected/whats-new
 https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-transient-faults
+https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling
 -->
 
 ---
 
 # Three Retry Layers Can Make 27 Attempts
 
-![w:1050px h:350px center Three total attempts at each of three nested layers can produce 27 downstream attempts](./img/retry-amplification.drawio.svg)
+![w:1120px center Three attempts at each of three nested layers can send 27 calls to the dependency](./img/retry-amplification.svg)
 
-**3 × 3 × 3 = 27 downstream attempts** for one logical operation.
+- Check what the SDK already retries before adding a library, mesh, or gateway retry
+- If more than one layer retries, share one attempt budget and one deadline
 
 <!--
 Each three includes the initial attempt plus two retries. This is the worst
@@ -648,9 +642,10 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/h
 
 # Throttling Belongs Along the Whole Path
 
-![w:1080px h:365px center Ingress, internal, and egress boundaries protect the call path while state-aware policies respond to health](./img/throttling-boundaries.drawio.svg)
+![w:1120px center Ingress, internal, and egress limits sit between the caller and the dependency, and state-aware limits tighten all three](./img/throttling-boundaries.svg)
 
-**Ingress → internal → egress**, with **state-aware** limits across boundaries.
+- A gateway limit alone misses internal callers, fan-out, and outbound calls
+- Limit what saturates: request rate, concurrency, cost, or queue depth
 
 <!--
 The new WAF guide identifies these four types. Gateway-only throttling misses
@@ -671,16 +666,16 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/t
 
 ---
 
-# Make Throttling a Retry Contract
+# Four Checks Before Any Retry
 
-| Before another attempt | Required decision |
-|------------------------|-------------------|
+| Check | Decide |
+| --- | --- |
 | **Transient?** | Follow this dependency's error code and retry guidance |
 | **Safe?** | Confirm idempotency, deduplication, or the previous outcome |
 | **Attempts left?** | Count SDK and application attempts together |
 | **Time left?** | Fit the server delay and next attempt inside the deadline |
 
-**Retry-After: 2 s with 1.1 s left? Do not retry inside that request.**
+Example: `Retry-After` is 2 s and the deadline has 1.1 s left, so fail now instead of retrying.
 
 <!--
 Never retry earlier than the service's minimum delay. Use bounded backoff and
@@ -752,15 +747,25 @@ Source: https://learn.microsoft.com/en-us/azure/architecture/databases/guide/tra
 
 # Circuit Breaker State Machine
 
-![w:920px center](./img/circuit-breaker.drawio.svg)
+![w:1120px center Closed passes calls; failures open the breaker; after a timeout it goes half-open; a successful probe closes it and a failed probe opens it again](./img/circuit-breaker.svg)
+
+Scope each breaker to one dependency, and trip on latency as well as errors.
+
+<!--
+Closed: calls pass and failures are counted. Open: calls fail immediately, which
+gives the dependency room to recover and frees the caller's threads.
+Half-open: a limited number of trial calls decide whether to close or reopen.
+A breaker shared across dependencies blocks healthy traffic along with the bad.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
+-->
 
 ---
 
 # Recovery Needs a Rate Limit Too
 
-![w:1080px h:350px center A scoped circuit breaker moves from open through bounded probes to a gradual traffic ramp under a safe dependency budget](./img/controlled-recovery.drawio.svg)
+![w:1120px center Recovery moves from open, through a few trial calls, to a gradual traffic ramp that advances only while latency and saturation stay safe](./img/controlled-recovery.svg)
 
-Do not release **new work + retries + backlog + cache fills** all at once.
+Do not release new work, retries, backlog, and cache fills all at once.
 
 <!--
 Ramp percentages are illustrative shares of a measured safe dependency budget,

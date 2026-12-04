@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="280" viewBox="-2 -2 1124 284" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Controlled recovery</title>
+<desc id="d">After a breaker opens, recovery moves through a few trial calls and then a gradual traffic ramp, advancing only while latency and saturation stay safe.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<rect x="0" y="10" width="230" height="90" rx="8" fill="#fff4e5" stroke="#b45a00" stroke-width="2"/>
+<text x="115" y="40.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Open</text>
+<text x="115" y="70.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">no normal calls</text>
+<rect x="295" y="10" width="250" height="90" rx="8" fill="#e8f3fb" stroke="#0078d4" stroke-width="2"/>
+<text x="420" y="40.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Half-open</text>
+<text x="420" y="70.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">a few trial calls</text>
+<rect x="610" y="10" width="510" height="90" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="865" y="40.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Ramp</text>
+<text x="865" y="70.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">10% → 25% → 50% → 100%</text>
+<line x1="232" y1="55" x2="293" y2="55" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<line x1="547" y1="55" x2="608" y2="55" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="0" y="170" width="1120" height="90" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="560" y="200.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Advance only while latency and saturation stay safe</text>
+<text x="560" y="230.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">On new failures, pause the ramp or reopen the breaker</text>
+</svg>
