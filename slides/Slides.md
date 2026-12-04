@@ -309,36 +309,38 @@ section { padding-block: 35px; }
 
 ---
 
-# Limit the Blast Radius with Failure Domains
+# Limit the Blast Radius with Deployment Stamps
 
 ![w:1120px center Global routing sends traffic to three independent stamps; an outage in one stamp leaves tenants on the others unaffected](./img/deployment-stamps.svg)
 
-<div class="columns3">
-<div>
-
-**[Deployment Stamps](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp)**: Independent copies of the full stack, each serving a subset of tenants
-
-</div>
-<div>
-
-**[Geode](https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes)**: Every region can serve any request over geo-replicated data
-
-</div>
-<div>
-
-**[Bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)**: Separate pools so one consumer cannot exhaust shared resources
-
-</div>
-</div>
+- Each [stamp](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) is an independent copy of the full stack for a subset of tenants
+- An outage or a bad release stays inside one stamp
+- The cost is tenant placement, cross-stamp routing, and cross-stamp reporting
 
 <!--
 Stamps (also called scale units or cells) run and deploy independently, so an
 outage or a bad release stays inside one stamp. They also give you deployment
-rings for safe rollout. Deploy at least two, define them as code, and plan for
-cross-stamp reporting and routing: both add cost and complexity.
-Stamps assign each tenant to one deployment. Geodes let any deployment serve any
-user, which needs geo-replicated data and tolerance for replication lag and
-concurrent writes. The two can be combined.
+rings for safe rollout. Deploy at least two and define them as code.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
+-->
+
+---
+
+# Stamps or Geodes: Who Serves Each Request?
+
+| | Deployment stamps | Geodes |
+| --- | --- | --- |
+| **Routing** | Each tenant is assigned to one stamp | Any region can serve any request |
+| **Data** | Separate in each stamp | Geo-replicated across all regions |
+| **When one fails** | Its tenants are affected; the rest are not | Traffic moves to the remaining regions |
+| **You accept** | Tenant placement and moves; cross-stamp reporting | Replication lag and concurrent writes |
+
+The two can be combined: geodes for the global entry tier, stamps behind it.
+
+<!--
+Stamps limit how many users a failure reaches. Geodes let users route around a
+failed region, which needs a data store built for multi-region writes, such as
+Azure Cosmos DB, and an application that tolerates replication lag.
 Sources:
 https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
 https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes
@@ -585,7 +587,7 @@ Source: https://learn.microsoft.com/en-us/azure/well-architected/reliability/sca
 
 ## Write code that expects its dependencies to fail
 
-**In this layer**: Timeout · retry · throttling · idempotency · circuit breaker · health endpoints
+**In this layer**: Timeout · retry · throttling · idempotency · circuit breaker · bulkhead · health checks
 
 ---
 
@@ -749,6 +751,23 @@ Recheck deadlines before dispatch. Drop only explicitly discardable,
 recomputable work; do not discard accepted orders to make a queue look healthy.
 Source: https://learn.microsoft.com/en-us/azure/well-architected/design-guides/throttling
 Practices: TP-5, TP-7, TP-8, and TP-12.
+-->
+
+---
+
+# Bulkheads: Isolate Resources Inside a Service
+
+![w:1120px center With one shared connection pool a heavy Reports workload exhausts it and Checkout and Search fail too; with a pool per consumer only Reports is affected](./img/bulkhead.svg)
+
+- A [bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead) gives each consumer its own pool of connections, threads, or compute
+- Size each pool for its own load, and reject or queue work when it is full
+
+<!--
+Stamps isolate whole deployments. Bulkheads apply the same idea inside one
+service, so a slow dependency or a heavy consumer cannot take every resource.
+Examples: a separate HttpClient connection limit per downstream service,
+separate queues and consumers per workload, separate node pools in AKS.
+Source: https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
 -->
 
 ---

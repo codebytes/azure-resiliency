@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d" width="1120" height="330" viewBox="-2 -2 1124 334" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Bulkheads isolate resource pools</title>
+<desc id="d">With one shared connection pool, a heavy Reports workload exhausts it and Checkout and Search fail too. With a pool per consumer, only Reports is affected.</desc>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333333"/></marker><marker id="m0-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="540" height="330" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="270" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Shared pool</text>
+<rect x="20" y="56" width="150" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="95" y="83" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Checkout</text>
+<line x1="95" y1="110" x2="95" y2="168" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="195" y="56" width="150" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="270" y="83" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Search</text>
+<line x1="270" y1="110" x2="270" y2="168" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="370" y="56" width="150" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="445" y="83" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Reports</text>
+<line x1="445" y1="110" x2="445" y2="168" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="580" y="0" width="540" height="330" rx="8" fill="#f1f6fc" stroke="#b8cee0" stroke-width="2"/>
+<text x="850" y="28" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Bulkheads: a pool per consumer</text>
+<rect x="600" y="56" width="150" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="675" y="83" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Checkout</text>
+<line x1="675" y1="110" x2="675" y2="168" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="775" y="56" width="150" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="850" y="83" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Search</text>
+<line x1="850" y1="110" x2="850" y2="168" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="950" y="56" width="150" height="54" rx="8" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<text x="1025" y="83" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Reports</text>
+<line x1="1025" y1="110" x2="1025" y2="168" stroke="#333333" stroke-width="2.5" marker-end="url(#m0)"/>
+<rect x="20" y="170" width="500" height="70" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="270" y="190.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">One connection pool</text>
+<text x="270" y="220.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">Exhausted by Reports</text>
+<text x="270" y="285" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#a4262c" font-weight="700">Checkout and Search fail too</text>
+<rect x="600" y="170" width="150" height="70" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="675" y="190.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Pool</text>
+<text x="675" y="220.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">healthy</text>
+<rect x="775" y="170" width="150" height="70" rx="8" fill="#e9f5e9" stroke="#107c10" stroke-width="2"/>
+<text x="850" y="190.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Pool</text>
+<text x="850" y="220.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">healthy</text>
+<rect x="950" y="170" width="150" height="70" rx="8" fill="#fdecea" stroke="#a4262c" stroke-width="2"/>
+<text x="1025" y="190.7" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#172b3a" font-weight="700">Pool</text>
+<text x="1025" y="220.6" font-size="22" text-anchor="middle" dominant-baseline="central" fill="#172b3a">exhausted</text>
+<text x="850" y="285" font-size="24" text-anchor="middle" dominant-baseline="central" fill="#107c10" font-weight="700">Only Reports is affected</text>
+</svg>
