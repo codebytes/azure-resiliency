@@ -884,7 +884,33 @@ https://aspire.dev
 
 ## Detect problems fast, respond, and learn from them
 
-**In this layer**: Health modeling · burn-rate alerts · safe deployment · load & chaos testing · incident response
+**In this layer**: Telemetry · health models · error budgets · deployment · testing · incidents
+
+---
+
+# Telemetry First: Instrument with OpenTelemetry
+
+![w:1120px center Services with the OpenTelemetry SDK send traces, metrics, and logs over OTLP to Azure Monitor, which feeds the health model, alerts, and dashboards](./img/telemetry-pipeline.svg)
+
+| Signal | Question it answers | Reliability use |
+| --- | --- | --- |
+| **Traces** | Where did this request slow down or fail? | Follow a flow across services |
+| **Metrics** | How many, how fast, how often? | SLIs, burn rate, saturation |
+| **Logs** | What exactly happened? | Diagnosis, joined to traces by trace ID |
+
+<!--
+Everything else in this layer depends on telemetry: the health model, burn-rate
+alerts, deployment health gates, and chaos experiments all read these signals.
+OpenTelemetry is vendor-neutral, so the same instrumentation works with Azure
+Monitor, Grafana, or another backend. On Azure, use the Azure Monitor
+OpenTelemetry Distro or export OTLP through a Collector.
+Propagate trace context through queues and background work, not only HTTP, and
+record retries, throttling responses, and circuit breaker state so that
+successful retries do not hide dependency pressure.
+Sources:
+https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-enable
+https://learn.microsoft.com/en-us/azure/well-architected/reliability/monitoring
+-->
 
 ---
 
@@ -894,7 +920,6 @@ https://aspire.dev
 
 - Start from critical flows, then map the components and dependencies behind them
 - Define **Healthy**, **Degraded**, and **Unhealthy** from SLO-based signals
-- Instrument with **OpenTelemetry**: traces, metrics, and logs into Azure Monitor
 - Alert when a flow changes state, not on every component metric
 - [Health modeling design guide](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/health-modeling) · [Azure Monitor health models](https://learn.microsoft.com/en-us/azure/azure-monitor/health-models/overview)
 
