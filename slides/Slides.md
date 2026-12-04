@@ -847,6 +847,37 @@ https://learn.microsoft.com/en-us/azure/cosmos-db/troubleshoot-request-rate-too-
 
 ---
 
+# Aspire: This Layer as Service Defaults
+
+One call, `builder.AddServiceDefaults()`, applies these patterns to every .NET service:
+
+| Default | What you get | Check before production |
+| --- | --- | --- |
+| **HTTP resilience** | Timeouts, 3 retries with jitter, circuit breaker, concurrency limit | Retries include POST; turn off for unsafe methods |
+| **Health endpoints** | `/health` for readiness, `/alive` for liveness | Mapped only in development by default |
+| **Telemetry** | OpenTelemetry logs, metrics, and traces | Point the exporter at your backend |
+| **Service discovery** | Call services by name instead of fixed URLs | Endpoints come from configuration |
+
+<!--
+The service defaults project is plain code in your solution, so read it and
+change it. It adds the standard resilience handler from
+Microsoft.Extensions.Http.Resilience to every HttpClient: a concurrency limiter
+(1,000 permits), a 30 second total timeout, 3 retries with exponential backoff
+and jitter starting at 2 seconds, a circuit breaker (10% failure ratio over 30
+seconds, minimum 100 requests, 5 second break), and a 10 second attempt timeout.
+It honors Retry-After. It retries every HTTP method unless you call
+DisableForUnsafeHttpMethods, which matters for the idempotency slide.
+The template maps the health endpoints only in development because exposing
+them has security implications; map them deliberately for your probes.
+You can use service defaults without the Aspire AppHost.
+Sources:
+https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience
+https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel
+https://aspire.dev
+-->
+
+---
+
 <!-- _class: divider -->
 
 # Layer 5 of 6: Operations & Observability
